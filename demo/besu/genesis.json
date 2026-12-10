@@ -1,0 +1,35 @@
+{
+  "config": {
+    "chainId": 133701,
+    "homesteadBlock": 0,
+    "eip150Block": 0,
+    "eip155Block": 0,
+    "eip158Block": 0,
+    "byzantiumBlock": 0,
+    "constantinopleBlock": 0,
+    "petersburgBlock": 0,
+    "istanbulBlock": 0,
+    "berlinBlock": 0,
+    "londonBlock": 0,
+    "zeroBaseFee": true,
+    "qbft": {
+      "blockperiodseconds": 2,
+      "epochlength": 30000,
+      "requesttimeoutseconds": 4
+    },
+    "contractSizeLimit": 2147483647
+  },
+  "nonce": "0x0",
+  "timestamp": "0x67580000",
+  "gasLimit": "0x1fffffffffffff",
+  "difficulty": "0x1",
+  "mixHash": "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365",
+  "coinbase": "0x0000000000000000000000000000000000000000",
+  "extraData": "0xf89aa0000000000000000000000000000000000000000000000000000000000000000000f854941111111111111111111111111111111111111111942222222222222222222222222222222222222222943333333333333333333333333333333333333333944444444444444444444444444444444444444444c080c0",
+  "alloc": {
+    "0x1111111111111111111111111111111111111111": { "balance": "0x0" },
+    "0x2222222222222222222222222222222222222222": { "balance": "0x0" },
+    "0x3333333333333333333333333333333333333333": { "balance": "0x0" },
+    "0x4444444444444444444444444444444444444444": { "balance": "0x0" }
+  }
+}

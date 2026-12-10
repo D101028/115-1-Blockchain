@@ -1,0 +1,105 @@
+# 4 家醫院聯盟 Hyperledger Besu QBFT 零 Gas 網路配置範本
+# 註：每個醫院皆運行一個獨立的 Validator 節點，互相驗證 QBFT 簽章，無單一授權伺服器
+services:
+  besu-hospital-a:
+    image: hyperledger/besu:latest
+    container_name: besu-hospital-a
+    command:
+      - --genesis-file=/config/genesis.json
+      - --data-path=/var/lib/besu/data
+      - --min-gas-price=0
+      - --rpc-http-enabled=true
+      - --rpc-http-host=0.0.0.0
+      - --rpc-http-port=8545
+      - --rpc-http-api=ETH,NET,QBFT,PERM
+      - --permissions-nodes-config-file-enabled=true
+      - --permissions-nodes-config-file=/config/permissions_config.toml
+      - --permissions-accounts-config-file-enabled=true
+      - --permissions-accounts-config-file=/config/permissions_config.toml
+    volumes:
+      - ./genesis.json:/config/genesis.json:ro
+      - ./permissions_config.toml:/config/permissions_config.toml:ro
+    ports:
+      - "8545:8545"
+    networks:
+      swarm-net:
+        ipv4_address: 172.16.239.11
+
+  besu-hospital-b:
+    image: hyperledger/besu:latest
+    container_name: besu-hospital-b
+    command:
+      - --genesis-file=/config/genesis.json
+      - --data-path=/var/lib/besu/data
+      - --min-gas-price=0
+      - --rpc-http-enabled=true
+      - --rpc-http-host=0.0.0.0
+      - --rpc-http-port=8545
+      - --rpc-http-api=ETH,NET,QBFT,PERM
+      - --permissions-nodes-config-file-enabled=true
+      - --permissions-nodes-config-file=/config/permissions_config.toml
+      - --permissions-accounts-config-file-enabled=true
+      - --permissions-accounts-config-file=/config/permissions_config.toml
+    volumes:
+      - ./genesis.json:/config/genesis.json:ro
+      - ./permissions_config.toml:/config/permissions_config.toml:ro
+    ports:
+      - "8546:8545"
+    networks:
+      swarm-net:
+        ipv4_address: 172.16.239.12
+
+  besu-hospital-c:
+    image: hyperledger/besu:latest
+    container_name: besu-hospital-c
+    command:
+      - --genesis-file=/config/genesis.json
+      - --data-path=/var/lib/besu/data
+      - --min-gas-price=0
+      - --rpc-http-enabled=true
+      - --rpc-http-host=0.0.0.0
+      - --rpc-http-port=8545
+      - --rpc-http-api=ETH,NET,QBFT,PERM
+      - --permissions-nodes-config-file-enabled=true
+      - --permissions-nodes-config-file=/config/permissions_config.toml
+      - --permissions-accounts-config-file-enabled=true
+      - --permissions-accounts-config-file=/config/permissions_config.toml
+    volumes:
+      - ./genesis.json:/config/genesis.json:ro
+      - ./permissions_config.toml:/config/permissions_config.toml:ro
+    ports:
+      - "8547:8545"
+    networks:
+      swarm-net:
+        ipv4_address: 172.16.239.13
+
+  besu-hospital-d:
+    image: hyperledger/besu:latest
+    container_name: besu-hospital-d
+    command:
+      - --genesis-file=/config/genesis.json
+      - --data-path=/var/lib/besu/data
+      - --min-gas-price=0
+      - --rpc-http-enabled=true
+      - --rpc-http-host=0.0.0.0
+      - --rpc-http-port=8545
+      - --rpc-http-api=ETH,NET,QBFT,PERM
+      - --permissions-nodes-config-file-enabled=true
+      - --permissions-nodes-config-file=/config/permissions_config.toml
+      - --permissions-accounts-config-file-enabled=true
+      - --permissions-accounts-config-file=/config/permissions_config.toml
+    volumes:
+      - ./genesis.json:/config/genesis.json:ro
+      - ./permissions_config.toml:/config/permissions_config.toml:ro
+    ports:
+      - "8548:8545"
+    networks:
+      swarm-net:
+        ipv4_address: 172.16.239.14
+
+networks:
+  swarm-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.16.239.0/24
