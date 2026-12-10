@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>去商業綁定之許可制區塊鏈群聯學習研究：文獻綜述、架構設計與輕量驗證規劃</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tier 2 Balanced / Formal Semester Term Paper · Complete cohesive narrative · Sections: Title & Abstract -> Ch1 Background & Peck Boundary -> Ch2 Literature Review & Gap Analysis (Table 1, Table 2) -> Ch3 Open-Source Permissioned SL Architecture (Table 3, SVG 1, SVG 2) -> Ch4 Economic Viability & Theoretical Assessment -> Ch5 Planned Lightweight Demo Design (Dark Band) -> Ch6 Conclusion & Limitations -> References · Fonts: Noto Serif TC + Noto Sans TC + IBM Plex Mono · Palette: Pure White (#FFFFFF) + Deep Slate Navy (#1E3A5F) + Clinical Teal (#0F766E/#115E59) + Dark Slate Band (#0F172A) · 0 cards, 3 academic three-line tables, 2 inline SVGs, 1 dark band */
+
+:root {
+  --paper: #FFFFFF;
+  --ink: #0F172A;
+  --ink2: #1E293B;
+  --mute: #334155;
+  --hair: #CBD5E1;
+  --accent: #0F766E;
+  --accent-text: #115E59;
+  --accent-2: #1E3A5F;
+  --accent-2-text: #1E3A5F;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.88;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.page {
+  width: 100%;
+  padding: 72px clamp(24px, 10.5vw, 132px) 108px;
+}
+
+.measure {
+  max-width: 68ch;
+}
+
+/* Paper Header */
+h1 {
+  font-family: 'Noto Serif TC', Georgia, serif;
+  font-size: clamp(2rem, 3.6vw, 2.95rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  font-family: 'Noto Serif TC', Georgia, serif;
+  font-size: 1.08rem;
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--mute);
+  max-width: 64ch;
+  margin-bottom: 28px;
+}
+
+.abstract-wrap {
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--hair);
+  padding: 26px 0;
+  max-width: 68ch;
+}
+
+.abstract-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--accent-text);
+  margin-bottom: 10px;
+}
+
+.keywords {
+  font-size: 0.9rem;
+  color: var(--mute);
+  margin-top: 14px;
+}
+
+/* Headings */
+h2 {
+  font-family: 'Noto Serif TC', Georgia, serif;
+  font-size: clamp(1.48rem, 2.25vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.36;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-bottom: 20px;
+  text-wrap: balance;
+}
+
+h3 {
+  font-family: 'Noto Serif TC', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.48;
+  color: var(--accent-2-text);
+  margin-top: 30px;
+  margin-bottom: 12px;
+}
+
+p {
+  color: var(--ink2);
+  margin-bottom: 18px;
+  text-align: justify;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.mono {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.tag {
+  font-family: 'IBM Plex Mono', 'Noto Sans TC', monospace;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+.tag.est {
+  color: var(--accent-2-text);
+}
+
+.sec {
+  margin-top: 76px;
+  padding-top: 34px;
+  border-top: 1px solid var(--hair);
+}
+
+/* Multi-column open layouts (0 cards) */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 44px;
+  margin-top: 24px;
+}
+
+.three-col {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 24px;
+}
+
+.col-entry {
+  border-top: 2px solid var(--accent);
+  padding-top: 16px;
+}
+
+.col-entry.navy {
+  border-top-color: var(--accent-2);
+}
+
+.col-entry h4 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+/* Figures & Inline SVGs */
+figure {
+  margin: 38px 0;
+  width: 100%;
+}
+
+.fig-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 14px;
+  line-height: 1.46;
+}
+
+figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  font-size: 0.84rem;
+  line-height: 1.64;
+  color: var(--mute);
+  margin-top: 12px;
+}
+
+/* Three-line Academic Tables (max 3) */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 28px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.89rem;
+  line-height: 1.6;
+}
+
+caption {
+  caption-side: top;
+  text-align: left;
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+thead th {
+  font-family: 'IBM Plex Mono', 'Noto Sans TC', monospace;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-align: left;
+  color: var(--ink);
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 12px 14px 12px 0;
+  vertical-align: bottom;
+}
+
+tbody td {
+  padding: 14px 14px 14px 0;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+}
+
+tbody tr:last-child td {
+  border-bottom: 2px solid var(--ink);
+}
+
+.num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.84rem;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+/* Full-bleed Dark Band for Chapter 5 Planned Demo Blueprint */
+.band-demo {
+  background: #0F172A;
+  color: #F8FAFC;
+  margin: 80px calc(clamp(24px, 10.5vw, 132px) * -1) 0;
+  padding: 68px clamp(24px, 10.5vw, 132px);
+}
+
+.band-demo h2,
+.band-demo h3,
+.band-demo strong {
+  color: #F8FAFC;
+}
+
+.band-demo h3 {
+  color: #5EEAD4;
+  margin-top: 26px;
+}
+
+.band-demo p {
+  color: #E2E8F0;
+}
+
+.band-demo a {
+  color: #5EEAD4;
+}
+
+.band-demo .demo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 26px;
+}
+
+.band-demo .demo-col {
+  border-top: 2px solid #5EEAD4;
+  padding-top: 16px;
+}
+
+.band-demo .demo-col-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: #F8FAFC;
+  margin-bottom: 8px;
+}
+
+.demo-note {
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid #334155;
+  font-size: 0.9rem;
+  color: #CBD5E1;
+}
+
+/* Lists */
+ul.clean-list {
+  list-style: none;
+  margin-top: 14px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+ul.clean-list li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--ink2);
+}
+
+ul.clean-list li::before {
+  content: "▪";
+  position: absolute;
+  left: 0;
+  color: var(--accent-text);
+}
+
+/* References */
+ol.ref-list {
+  list-style: none;
+  counter-reset: ref-counter;
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+ol.ref-list li {
+  counter-increment: ref-counter;
+  position: relative;
+  padding-left: 36px;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--mute);
+}
+
+ol.ref-list li::before {
+  content: "[" counter(ref-counter) "]";
+  position: absolute;
+  left: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--ink);
+}
+
+@media (max-width: 960px) {
+  .two-col,
+  .three-col,
+  .band-demo .demo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <!-- Title & Abstract -->
+  <header>
+    <h1>去商業綁定之許可制區塊鏈群聯學習研究：文獻綜述、架構設計與輕量容錯驗證規劃</h1>
+    <p class="subtitle">
+      Open-Source Permissioned Swarm Learning for Cross-Institutional Collaborative AI: A Literature Review, Architectural Design, and Lightweight Fault-Tolerance Verification Plan（期末研究報告・文獻與設計篇）
+    </p>
+
+    <div class="abstract-wrap">
+      <div class="abstract-title">摘要</div>
+      <p>
+        在醫療影像診斷與工業智慧製造等高度受法規監管之領域，各機構雖累積大量高價值資料，卻因隱私法規（如個資法、GDPR）與商業機密考量而形成嚴重的「資料孤島」，導致單一機構難以訓練具備泛化能力之深度學習模型。傳統聯邦學習（Centralized Federated Learning, CFL）雖實現「原始資料不出本地」，卻仍仰賴單一中央參數伺服器進行模型聚合，不僅存在單點故障（SPOF）風險，在跨競爭機構聯盟中更面臨「誰有權掌控中央伺服器」的治理僵局。針對此問題，群聯學習（Swarm Learning, SL）結合邊緣計算與許可制區塊鏈，以智能合約管理成員准入並於每輪動態輪換聚合節點（Merge Leader），在 2021 至 2026 年間已於多中心臨床與工業場域獲得實證。然而，本報告透過系統性文獻回顧亦發現，商業版 HPE Swarm Learning 內建封閉之授權伺服器（License Server）造成供應商綁定，且既有架構普遍缺乏原生的抗投毒與梯度反演防禦。為此，本研究首先依據 Peck (2017) 決策模型嚴格界定聯盟鏈之適用邊界，並對比傳統聯邦學習與無鏈 Gossip Learning 等替代方案；其次，設計一套完全開源、零手續費之「許可制 EVM（Hyperledger Besu）＋私有加密權重存儲＋動態超時重選」三層解耦架構，並從 SLA 效能、B2B 成本分攤及區塊鏈經濟七大原則評估其可行性；最後，規劃一套單機可重現之輕量概念驗證（Minimal Demo）實驗藍圖，作為後續實作與實測驗證之依據。
+      </p>
+      <p class="keywords">
+        <strong>關鍵詞：</strong>群聯學習（Swarm Learning）、許可制區塊鏈（Permissioned Blockchain）、分散式聯邦學習（Decentralized Federated Learning）、跨機構隱私協作、智能合約容錯重選
+      </p>
+    </div>
+  </header>
+
+  <!-- Chapter 1: Introduction & Problem Statement -->
+  <section class="sec">
+    <h2>第一章、研究背景與問題意識</h2>
+
+    <h3>1.1 跨機構 AI 協作的資料孤島與中心化治理僵局</h3>
+    <p class="measure">
+      深度學習模型的預測效能高度依賴訓練樣本的規模與多樣性。然而，在臨床醫療（如罕見疾病影像、癌症組織病理切片）與精密工業製造（如跨廠區設備故障預測）等高價值領域，資料分散儲存於各獨立機構內部。受限於病患隱私保護法規（例如歐盟 GDPR 與醫療資料主權規範）以及同業間的商業競爭考量，將所有原始資料集中上傳至單一雲端資料池（Centralized Data Lake）在法律與實務上往往不可行（<a href="https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2025.1534117/full" target="_blank" rel="noopener noreferrer">Frontiers in Medicine, 2025</a>）。
+    </p>
+    <p class="measure">
+      為突破資料孤島，Google 研究團隊於 2017 年提出聯邦學習（Federated Learning, FL），透過讓各參與端在本地訓練模型、僅上傳模型參數或梯度至中央參數伺服器進行聯邦平均（FedAvg），成功實現「資料不動、模型動」的協作典範（<a href="https://arxiv.org/abs/1602.05629" target="_blank" rel="noopener noreferrer">McMahan et al., 2017</a>）。然而，傳統聯邦學習在跨組織（Cross-Silo）實務落地時仍面臨兩項根本矛盾：第一，在<strong>工程可靠性</strong>上，中央參數伺服器形成系統的單點故障（Single Point of Failure, SPOF）與通訊瓶頸；第二，在<strong>組織治理與信任</strong>上，當參與者為數家平起平坐、甚至彼此競爭的獨立醫院或工廠時，沒有任何一方願意將全域模型的聚合主導權、版本控管與成員審核權無條件交由另一家競爭對手或商業雲端巨頭掌控。
+    </p>
+
+    <h3>1.2 為何選擇群聯學習（Swarm Learning）？以 Peck (2017) 決策模型界定必要性</h3>
+    <p class="measure">
+      在區塊鏈應用研究中，最常見的誤區是「為了用區塊鏈而硬套區塊鏈」。為確保本研究具備嚴謹的必要性，本文直接套用 Morgen E. Peck 發表於 <em>IEEE Spectrum</em>（2017 年 10 月）之「怎麼用區塊鏈？」決策流程圖，檢驗跨機構醫療／工業 AI 協作情境是否真正需要區塊鏈：
+    </p>
+    <ul class="clean-list measure">
+      <li><strong>能否直接用傳統資料庫與單一排程器？</strong>若場景為「單一醫院或單一企業內部」且存在單一最高長官（如院長或 CTO），則直接採用中心化資料庫與 Kubernetes 排程即可，<strong>完全不需要區塊鏈</strong>。但在「跨獨立機構聯盟」中，不存在共同的單一權威，無法由單一方掌控中心資料庫（答案：<strong>No</strong>）。</li>
+      <li><strong>是否有多人修改狀態？彼此是否完全互信？是否存在可信第三方？</strong>聯盟內每家機構皆須於每輪提交本地訓練更新（多人改資料：<strong>Yes</strong>）；各機構負有獨立法律責任與利益衝突，無法盲目互信（相信彼此：<strong>No</strong>），亦拒絕由單一商業雲端巨頭擔任中央仲裁者（第三方可相信：<strong>No</strong>）。</li>
+      <li><strong>資料是否需要隱私保護？</strong>臨床病歷、訓練紀錄與模型權重高度敏感，嚴禁暴露於公開無許可網路（資料要有隱私：<strong>Yes</strong>）。</li>
+    </ul>
+    <p class="measure">
+      循此嚴謹推導，跨機構 AI 協作精準落於決策樹之<strong>「可以用私有鏈（許可制聯盟鏈）」</strong>終點——採用實名制成員管理、無須高耗能挖礦（PoW）亦無須發行投機代幣，其核心價值直接體現於「共享單靠自家資料無法訓練出的高精度 AI 模型」。這正是 <strong>Swarm Learning（群聯學習）</strong>在所有區塊鏈分散式算力分支中最具現實說服力與學術價值的立足點。
+    </p>
+  </section>
+
+  <!-- Chapter 2: Literature Review & Gap Analysis -->
+  <section class="sec">
+    <h2>第二章、文獻回顧與現有架構批判</h2>
+
+    <h3>2.1 Swarm Learning 之臨床與工業實證演進（2021–2026）</h3>
+    <p class="measure">
+      群聯學習由 Warnat-Herresthal 等人與 Hewlett Packard Enterprise（HPE）合作提出並發表於 <em>Nature</em>（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8189907/" target="_blank" rel="noopener noreferrer">2021</a>），其突破在於以許可制區塊鏈與智能合約取代傳統聯邦學習的固定中央伺服器，並於每一輪同步週期動態選出一名參與節點擔任臨時合併者（Merge Leader），完成權重平均後將全域模型分發回各節點。根據 2025 年涵蓋 IEEE、PubMed、ScienceDirect、Scopus、Springer 與 Web of Science 六大資料庫之系統性綜述（<a href="https://arxiv.org/html/2405.00556v2" target="_blank" rel="noopener noreferrer">arXiv:2405.00556v2</a>），經過嚴格篩選之 SL 核心文獻由 2020 年的 4 篇成長至 2023 年的 29 篇與 2024 年的 28 篇（共 84 篇），應用範疇已從生醫轉錄體拓展至數位病理、急診影像與跨廠區工業製造（表 1）。
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>表 1｜Swarm Learning 具代表性之臨床與工業實證文獻彙整（2021–2026）</caption>
+        <thead>
+          <tr>
+            <th>文獻出處與年份</th>
+            <th>實證領域與資料規模</th>
+            <th>系統底層與模型架構</th>
+            <th>主要實證結論</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Warnat-Herresthal et al.</strong><br><em>Nature</em>, 2021 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8189907/" target="_blank" rel="noopener noreferrer">PMC8189907</a>)</td>
+            <td>白血病、COVID-19 血液轉錄體與肺結核胸腔 X 光（跨多院所逾 5,000 例佇列）</td>
+            <td>HPE Swarm Learning（許可制以太坊私鏈＋動態合併節點）</td>
+            <td><span class="tag">[文獻實證]</span> 在高度異質與樣本不平衡情境下，SL 診斷準確度顯著超越單院本地訓練，並逼近集中式資料池上限。</td>
+          </tr>
+          <tr>
+            <td><strong>Saldanha et al.</strong><br><em>Nature Medicine</em>, 2022 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9205774/" target="_blank" rel="noopener noreferrer">PMC9205774</a>)</td>
+            <td>大腸直腸癌組織病理切片（跨 3 組獨立伺服器預測 BRAF 突變與 MSI）</td>
+            <td>Swarm Learning＋ResNet-18（對照 Local / Swarm / Centralized）</td>
+            <td><span class="tag">[文獻實證]</span> 證實 SL 在高解析度病理影像上可達與集中式訓練相當之臨床效能，且大幅優於單院模型（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11408144/" target="_blank" rel="noopener noreferrer">PMC11408144</a>）。</td>
+          </tr>
+          <tr>
+            <td><strong>多中心急診骨科 SL 研究</strong><br><em>Frontiers in Medicine</em>, 2025 (<a href="https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2025.1534117/full" target="_blank" rel="noopener noreferrer">Frontiers, 2025</a>)</td>
+            <td>膝關節脛骨平台骨折影像辨識（4 家獨立醫院 2013–2023 年資料）</td>
+            <td>區塊鏈驅動 SL＋YOLOv8n-cls（提供開源實作）</td>
+            <td><span class="tag">[文獻實證]</span> 於前瞻性臨床測試達成 <strong>86.8%</strong> 診斷準確率，兼顧跨院隱私法規與即時急診輔助價值。</td>
+          </tr>
+          <tr>
+            <td><strong>IFBDAchain 工業群聯</strong><br><em>ResearchGate</em>, 2026 (<a href="https://www.researchgate.net/publication/383539423_Swarm_Learning_for_Secure_and_Effective_Industrial_Federated_Big_Data_Analytics" target="_blank" rel="noopener noreferrer">RG:383539423</a>)</td>
+            <td>多廠區工業大數據故障分類與 KPI 預測（IID、non-IID 與不平衡資料）</td>
+            <td><strong>Hyperledger Fabric</strong> 聯盟鏈＋防不誠實成員驗證機制</td>
+            <td><span class="tag">[文獻實證]</span> 較單廠訓練在 non-IID 下分類準確率提升 <strong>+69.4%</strong>（IID +27.6%），KPI 預測誤差降低 33.3%–49%。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2.2 分散式機器學習範式之橫向比較：為何不用傳統 FL 或無鏈 Gossip？</h3>
+    <p class="measure">
+      若要論證 Swarm Learning 的獨特價值，必須將其與另外三種主流方案並置比較（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11408144/" target="_blank" rel="noopener noreferrer">PMC11408144, 2024</a>；<a href="https://arxiv.org/html/2306.01603v2" target="_blank" rel="noopener noreferrer">arXiv:2306.01603v2</a>）。由表 2 可見，傳統聯邦學習（CFL）依賴星狀中央伺服器，雖通訊效率高，卻無法解決跨競爭機構的信任與控制權歸屬問題；而完全不使用區塊鏈的 <strong>Gossip Learning（閒聊學習）</strong>雖透過部分網格的隨機鄰居交換移除了中央伺服器，但文獻實證顯示其收斂極為緩慢（常需數百至上千次交換週期），且缺乏全域一致的成員准入名單與不可竄改的合規稽核軌跡，因而在高監管醫療與金融領域難以獲得採用。相較之下，Swarm Learning 以許可制區塊鏈補齊了「平等治理、動態容錯與合規稽核」三項關鍵拼圖，最適規模明確定位於 <strong>Cross-Silo（4 至 20 家獨立機構）</strong>。
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>表 2｜四種分散式／協作式機器學習架構之系統性比較</caption>
+        <thead>
+          <tr>
+            <th>比較構面</th>
+            <th>集中式雲端訓練</th>
+            <th>傳統聯邦學習 (CFL)</th>
+            <th>Gossip 學習（無鏈 P2P）</th>
+            <th>Swarm Learning（聯盟鏈）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>網路拓撲</strong></td>
+            <td>單一資料中心</td>
+            <td>星狀拓撲（中央參數伺服器）</td>
+            <td>部分網格隨機漫步</td>
+            <td>全網格 P2P＋許可制聯盟鏈</td>
+          </tr>
+          <tr>
+            <td><strong>原始資料隱私</strong></td>
+            <td>低（資料集中上傳）</td>
+            <td>中（原始資料留在本地）</td>
+            <td>中（原始資料留在本地）</td>
+            <td>中～高（本地保存＋鏈上授權管控）</td>
+          </tr>
+          <tr>
+            <td><strong>單點故障與治理</strong></td>
+            <td>高度集中、具 SPOF</td>
+            <td>聚合權集中於中央伺服器</td>
+            <td>完全去中心化、無 SPOF</td>
+            <td>無 SPOF；每輪合約動態輪換 Leader</td>
+          </tr>
+          <tr>
+            <td><strong>收斂效率與稽核</strong></td>
+            <td>收斂最快；單方日誌</td>
+            <td>收斂快；仰賴中央紀錄</td>
+            <td>收斂慢（需數百～上千輪）；缺全域稽核</td>
+            <td>收斂快；具備不可竄改之跨機構稽核軌跡</td>
+          </tr>
+          <tr>
+            <td><strong>最適應用情境</strong></td>
+            <td>單一企業／實驗室內部</td>
+            <td>具公信力單一主導者（如國家機關）</td>
+            <td>海量異質手機／IoT 裝置（Cross-Device）</td>
+            <td><strong>跨競爭機構聯盟（Cross-Silo，4–20 單位）</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2.3 官方 HPE 架構解剖與三大現有研究缺口</h3>
+    <p class="measure">
+      進一步解剖 <em>Nature</em> 論文所採用的 HPE 官方 Swarm Learning 商業框架（<a href="https://arxiv.org/html/2405.00556v2" target="_blank" rel="noopener noreferrer">arXiv:2405.00556v2</a>），其系統由七種節點組成：執行本地機器學習的 <strong>SL（Swarm Learning）節點</strong>、運行以太坊私鏈與合約的 <strong>SN（Swarm Network）節點</strong>、容器調度器 <strong>SWOP</strong>、指令與視覺管理介面 <strong>SWCI / SLM-UI</strong>、負責節點雙向身分憑證（mTLS）的 <strong>SPIFFE/SPIRE 伺服器</strong>，以及 <strong>License Server（LS）商業授權伺服器</strong>。
+    </p>
+    <p class="measure">
+      透過批判性閱讀既有文獻，本研究歸納出現行 Swarm Learning 實踐中三項不可忽視的缺口，亦構成後續架構設計的改進動機：
+    </p>
+    <ul class="clean-list measure">
+      <li><strong>缺口一｜商業授權伺服器造成「去中心化悖論」：</strong>HPE 官方方案雖然在訓練層移除了中央參數伺服器，卻在軟體授權層引入封閉的 License Server，使跨院聯盟仍受制於單一商業供應商，阻礙學術機構與中小醫院自由部署與二次開發。</li>
+      <li><strong>缺口二｜缺乏原生密碼學隱私與抗投毒防禦：</strong>最新醫療與金融聯邦研究（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12864762/" target="_blank" rel="noopener noreferrer">PMC12864762, 2026</a>）明確指出，Swarm Learning 係以區塊鏈處理去中心化控制權，<strong>本身並不具備差分隱私（DP）或同態加密（HE）的數學隱私保證</strong>；若聯盟內部出現遭入侵或好奇之節點，仍可能對交換的明文權重發動梯度反演攻擊（<a href="https://www.researchgate.net/publication/368579194_Blockchain-based_Swarm_Learning_for_the_mitigation_of_Gradient_Leakage_in_Federated_Learning" target="_blank" rel="noopener noreferrer">IEEE Access, 2023</a>）或注入惡意投毒更新摧毀全域收斂。</li>
+      <li><strong>缺口三｜跨院資料標準化為非技術瓶頸：</strong>法國衛生部 2024 年調查指出，高達 <strong>68% 的臨床 AI 試點停擺</strong>源自各醫院電子病歷（EHR）缺乏統一結構化標準（<a href="https://www.galeon.care/blog/structured-health-data-clinical-ai-2026" target="_blank" rel="noopener noreferrer">Galeon, 2026</a>）。區塊鏈協調層必須與前置資料規範配合，而非被神化為萬能解方。</li>
+    </ul>
+  </section>
+
+  <!-- Chapter 3: Proposed Open-Source Architecture -->
+  <section class="sec">
+    <h2>第三章、去商業綁定之開源區塊鏈群聯學習架構設計</h2>
+
+    <h3>3.1 底層區塊鏈選型與效能 SLA 評估</h3>
+    <p class="measure">
+      針對「缺口一」，本研究主張以完全開源的許可制區塊鏈取代 HPE 封閉授權堆疊。在底層選型上，表 3 比較了<strong>許可制 EVM（Hyperledger Besu / QBFT）</strong>、<strong>Hyperledger Fabric（Raft）</strong>與<strong>公鏈 Layer-2（Arbitrum / Base）</strong>三種主流路徑。綜合考量開發門檻、法規合規與成本穩定性，本研究選定<strong>許可制 EVM 聯盟鏈（Hyperledger Besu，採 QBFT 拜占庭容錯共識）</strong>作為設計藍本——其完全相容 Solidity 智能合約與 Python Web3.py 生態、無須發行代幣且可將 Gas 價格設為零，並能於 1–2 秒內達成不可逆最終確認（Finality），免除公鏈樂觀匯總（Optimistic Rollup）的 7 天挑戰期與元資料外洩風險。
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>表 3｜Swarm Learning 區塊鏈協調層三種實作選型比較（含數據來源標註）</caption>
+        <thead>
+          <tr>
+            <th>底層區塊鏈方案</th>
+            <th>共識與成員身分</th>
+            <th>確認延遲與費用</th>
+            <th>數據來源等級</th>
+            <th>本研究選型評估</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>方案 A：許可制 EVM 聯盟鏈</strong><br>（Hyperledger Besu / QBFT）</td>
+            <td>QBFT 拜占庭容錯；實名白名單節點</td>
+            <td class="num">1–2 秒最終確認<br>Gas 設為 $0</td>
+            <td><span class="tag">[官方規格/文獻]</span><br>相容標準 EVM 與 Solidity</td>
+            <td><strong>本研究採用（原型與跨院首選）：</strong>零授權費、零 Gas 波動、部署輕量且開發工具最成熟。</td>
+          </tr>
+          <tr>
+            <td><strong>方案 B：Hyperledger Fabric</strong><br>（如 <a href="https://www.researchgate.net/publication/383539423_Swarm_Learning_for_Secure_and_Effective_Industrial_Federated_Big_Data_Analytics" target="_blank" rel="noopener noreferrer">IFBDAchain, 2026</a> / <a href="https://www.mdpi.com/2079-9292/12/5/1154" target="_blank" rel="noopener noreferrer">MDPI, 2023</a>）</td>
+            <td>Raft 排序；X.509 MSP 企業憑證與私有通道</td>
+            <td class="num">亞秒～2 秒<br>零交易手續費</td>
+            <td><span class="tag">[文獻實證]</span><br>多篇工業與醫療 SL 採用</td>
+            <td>大型企業營運成熟度極高，但 Peer/Orderer/CA 維運架構相對繁重。</td>
+          </tr>
+          <tr>
+            <td><strong>方案 C：公鏈 Layer-2</strong><br>（Arbitrum / Base）</td>
+            <td>Optimistic Rollup；半匿名錢包</td>
+            <td class="num">0.25–2 秒軟確認<br>&lt;$0.01 / 筆</td>
+            <td><span class="tag">[實測基準]</span><br><a href="https://www.spark.money/tools/solana-vs-ethereum-for-stablecoins" target="_blank" rel="noopener noreferrer">Spark, 2026</a></td>
+            <td>適合無事前簽約之開放網路，但公鏈紀錄公開可視，較難通過醫療個資稽核。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="measure">
+      在效能容忍度（SLA）檢驗上：<span class="tag est">[本文假設估算]</span> 假設由 10 家醫院組成影像協作聯盟，每家機構於本地 GPU 執行 1 輪訓練需耗時 5 分鐘（300 秒），並於該輪結束時各提交一次權重雜湊至聯盟鏈，則全網所需吞吐量僅約 <span class="mono">10 ÷ 300 ≈ 0.033 TPS</span>；相對於 300 秒的本地運算時間，1–2 秒的鏈上確認延遲佔比低於 <strong>0.7%</strong>。由此可見，在 Cross-Silo Swarm Learning 場景下，區塊鏈協調層既非速度瓶頸，亦非算力負擔。
+    </p>
+
+    <h3>3.2 三層解耦系統架構與單輪協作流程</h3>
+    <p class="measure">
+      為徹底避免將數 MB 至數十 MB 的神經網路權重直接寫入區塊鏈造成帳本膨脹（依據 <a href="https://eips.ethereum.org/EIPS/eip-1087" target="_blank" rel="noopener noreferrer">EIP-1087</a>，EVM 寫入單一 32-byte 槽位即耗費 20,000 Gas），本研究設計如圖 1 所示之三層解耦架構：<strong>第一層（EVM 協調合約層）</strong>僅處理白名單成員註冊、輪次狀態機推進、動態 Leader 選舉與 32-byte 權重雜湊（<span class="mono">bytes32</span> SHA-256 / CID digest，<a href="https://discuss.ipfs.tech/t/best-practices-for-storing-cidv1s-in-evm-smart-contracts/19399" target="_blank" rel="noopener noreferrer">IPFS Forums, 2025</a>）紀錄；<strong>第二層（私有鏈下存儲與傳輸層）</strong>以配置共享金鑰之私有 IPFS 網路或節點間雙向加密（mTLS）交換實體權重檔；<strong>第三層（本地訓練與動態聚合層）</strong>由各機構本地 Python/PyTorch 客戶端執行訓練，並依合約事件動態切換 Worker 與 Merge Leader 角色。
+    </p>
+
+    <!-- Figure 1: Three-Layer Architecture & Round Workflow SVG -->
+    <figure>
+      <div class="fig-title">圖 1｜開源許可制 Swarm Learning 三層解耦架構與單輪協作流程</div>
+      <svg viewBox="0 0 720 320" width="100%" role="img" aria-label="開源許可制區塊鏈群聯學習三層架構與單輪協作流程圖">
+        <!-- Tier 1: Blockchain Layer -->
+        <rect x="28" y="18" width="664" height="72" fill="#0F172A"/>
+        <text x="50" y="45" font-family="Noto Serif TC, serif" font-size="14" font-weight="700" fill="#F8FAFC">第一層｜許可制 EVM 智能合約協調層（Hyperledger Besu / QBFT · 零 Gas）</text>
+        <text x="50" y="70" font-family="Noto Sans TC, sans-serif" font-size="12.5" fill="#CBD5E1">白名單身分管理  ·  Epoch 狀態機  ·  動態 Leader 輪換與超時重選  ·  全域模型 bytes32 雜湊稽核日誌</text>
+
+        <!-- Vertical Arrows Tier 1 <-> Tier 2 -->
+        <line x1="170" y1="90" x2="170" y2="122" stroke="#1E3A5F" stroke-width="1.6"/>
+        <polygon points="165,117 175,117 170,124" fill="#1E3A5F"/>
+        <text x="182" y="111" font-family="Noto Sans TC, sans-serif" font-size="11.5" fill="#1E3A5F">1. 讀取本輪 Leader 與初始 Hash</text>
+
+        <line x1="530" y1="122" x2="530" y2="90" stroke="#0F766E" stroke-width="1.6"/>
+        <polygon points="525,95 535,95 530,88" fill="#0F766E"/>
+        <text x="542" y="111" font-family="Noto Sans TC, sans-serif" font-size="11.5" fill="#115E59">4. 回寫新全域 Hash</text>
+
+        <!-- Tier 2: Private Off-Chain Storage Layer -->
+        <rect x="28" y="124" width="664" height="64" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6"/>
+        <text x="50" y="150" font-family="Noto Serif TC, serif" font-size="14" font-weight="700" fill="#115E59">第二層｜私有鏈下權重存儲與加密傳輸層（Private IPFS / mTLS）</text>
+        <text x="50" y="173" font-family="Noto Sans TC, sans-serif" font-size="12.5" fill="#334155">承載 1–50 MB 模型檢查點（.pt）；透過 Swarm Key 隔離公網，任何 1-bit 篡改即導致雜湊與鏈上不符</text>
+
+        <!-- Vertical Arrows Tier 2 <-> Tier 3 -->
+        <line x1="130" y1="188" x2="130" y2="218" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="360" y1="188" x2="360" y2="218" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="590" y1="188" x2="590" y2="218" stroke="#0F766E" stroke-width="1.8"/>
+        <polygon points="585,193 595,193 590,186" fill="#0F766E"/>
+        <text x="360" y="209" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="11.5" fill="#334155">2. 各機構下載全域模型並上傳本地更新 Delta   |   3. 本輪 Leader 拉取所有 Delta 執行強健聚合</text>
+
+        <!-- Tier 3: Edge Training Nodes -->
+        <rect x="28" y="220" width="204" height="82" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+        <text x="130" y="244" text-anchor="middle" font-family="Noto Serif TC, serif" font-size="13.5" font-weight="700" fill="#0F172A">機構節點 A（Worker）</text>
+        <text x="130" y="266" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="12" fill="#334155">本地私密資料＋PyTorch 訓練</text>
+        <text x="130" y="286" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#115E59">可選 DP-SGD 雜訊保護</text>
+
+        <rect x="258" y="220" width="204" height="82" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+        <text x="360" y="244" text-anchor="middle" font-family="Noto Serif TC, serif" font-size="13.5" font-weight="700" fill="#0F172A">機構節點 B（Worker）</text>
+        <text x="360" y="266" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="12" fill="#334155">本地私密資料＋PyTorch 訓練</text>
+        <text x="360" y="286" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#115E59">可選 DP-SGD 雜訊保護</text>
+
+        <rect x="488" y="220" width="204" height="82" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="2"/>
+        <text x="590" y="244" text-anchor="middle" font-family="Noto Serif TC, serif" font-size="13.5" font-weight="700" fill="#1E3A5F">機構節點 C（本輪 Leader）</text>
+        <text x="590" y="266" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="12" fill="#334155">執行 FedAvg / Trimmed Mean</text>
+        <text x="590" y="286" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#1E3A5F">次輪自動輪換由他人接任</text>
+      </svg>
+      <figcaption>
+        架構設計說明：相較 HPE 官方版本，本架構完全移除商業 License Server，並於訓練與聚合端分別預留差分隱私（DP-SGD）與 Trimmed Mean 抗投毒模組接口。
+      </figcaption>
+    </figure>
+
+    <h3>3.3 動態容錯狀態機與安全隱私補強</h3>
+    <p class="measure">
+      為解決「當選之 Merge Leader 臨時當機或斷線導致全網卡死」的工程風險，智能合約內建明確的有限狀態機（Finite State Machine，如圖 2）。每一輪（Epoch）啟動時，合約依據區塊雜湊與輪次序號以確定性輪換（Round-Robin 或偽隨機排列）指定本輪 Leader 並寫入截止區塊高度（<span class="mono">deadlineBlock</span>）。若各 Worker 上傳本地更新後，Leader 未於期限內呼叫 <span class="mono">commitGlobalModel(bytes32)</span>，任何誠實成員皆可呼叫 <span class="mono">triggerReelection()</span>，合約即自動標記原 Leader 逾時並即時指派備援節點接手聚合，確保系統無須人工干預即可維持活性（Liveness）。
+    </p>
+
+    <!-- Figure 2: Smart Contract State Machine & Timeout Re-election SVG -->
+    <figure>
+      <div class="fig-title">圖 2｜智能合約輪次狀態轉移與 Leader 超時自動重選容錯流程</div>
+      <svg viewBox="0 0 720 215" width="100%" role="img" aria-label="智能合約輪次狀態機與超時重選容錯流程圖">
+        <!-- State 1 -->
+        <rect x="20" y="34" width="144" height="62" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6"/>
+        <text x="92" y="60" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="500" fill="#115E59">ROUND_OPEN</text>
+        <text x="92" y="80" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="12" fill="#334155">各院本地訓練與繳交</text>
+
+        <!-- Arrow 1->2 -->
+        <line x1="164" y1="65" x2="206" y2="65" stroke="#475569" stroke-width="1.5"/>
+        <polygon points="201,60 201,70 208,65" fill="#475569"/>
+
+        <!-- State 2 -->
+        <rect x="208" y="34" width="160" height="62" rx="6" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.8"/>
+        <text x="288" y="60" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="500" fill="#1E3A5F">AGGREGATING</text>
+        <text x="288" y="80" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="12" fill="#334155">Leader 拉取並合併權重</text>
+
+        <!-- Arrow 2->3 (Normal Path) -->
+        <line x1="368" y1="65" x2="432" y2="65" stroke="#0F766E" stroke-width="1.6"/>
+        <polygon points="427,60 427,70 434,65" fill="#0F766E"/>
+        <text x="400" y="54" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="11.5" fill="#115E59">準時提交</text>
+
+        <!-- State 3 -->
+        <rect x="434" y="34" width="144" height="62" rx="6" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/>
+        <text x="506" y="60" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="500" fill="#115E59">COMMITTED</text>
+        <text x="506" y="80" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="12" fill="#334155">寫入新全域 Hash</text>
+
+        <!-- Arrow 3->Next -->
+        <line x1="578" y1="65" x2="618" y2="65" stroke="#0F766E" stroke-width="1.6"/>
+        <polygon points="613,60 613,70 620,65" fill="#0F766E"/>
+        <text x="664" y="69" text-anchor="middle" font-family="Noto Serif TC, serif" font-size="13" font-weight="700" fill="#0F172A">下一輪次</text>
+
+        <!-- Timeout Fault Path (State 2 -> State 4 -> back to State 2) -->
+        <line x1="288" y1="96" x2="288" y2="140" stroke="#991B1B" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <polygon points="283,135 293,135 288,142" fill="#991B1B"/>
+        <text x="366" y="124" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="11.5" fill="#991B1B">block.number &gt; deadlineBlock</text>
+
+        <rect x="190" y="142" width="196" height="56" rx="6" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.6"/>
+        <text x="288" y="166" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="500" fill="#991B1B">RE_ELECTING</text>
+        <text x="288" y="186" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="12" fill="#334155">記錄逾時並指派備援 Leader</text>
+
+        <path d="M 190 170 L 146 170 L 146 116 L 234 116 L 234 96" fill="none" stroke="#991B1B" stroke-width="1.5"/>
+        <polygon points="229,101 239,101 234,94" fill="#991B1B"/>
+      </svg>
+      <figcaption>
+        狀態機設計確保即使單一機構伺服器在擔任聚合者期間當機，聯盟內其餘成員仍可透過合約超時保護無縫接手，維持訓練不中斷。
+      </figcaption>
+    </figure>
+
+    <p class="measure">
+      針對「缺口二」的隱私與安全風險，本架構在演算法層採取雙重補強：一方面於各機構本地 PyTorch 訓練端整合可調式<strong>差分隱私梯度裁切與高斯雜訊（DP-SGD）</strong>參數，降低同盟成員由權重反演原始病歷之風險；另一方面於 Merge Leader 聚合腳本中提供<strong>截尾平均（Trimmed Mean）</strong>選項，在每維參數剔除極端最大值與最小值後再行平均，相較標準 FedAvg 可有效抑制單一惡意或資料異常節點對全域模型的投毒影響。
+    </p>
+  </section>
+
+  <!-- Chapter 4: Economic Viability & Theoretical Assessment -->
+  <section class="sec">
+    <h2>第四章、經濟可行性與區塊鏈理論框架檢視</h2>
+
+    <h3>4.1 成本結構、誰來出錢與 B2B 互惠誘因</h3>
+    <p class="measure">
+      不同於公鏈去中心化 GPU 租賃市場（如 Akash、Render）常面臨「消費級顯卡扣除折舊後獲利微薄、高度依賴早期代幣補貼」的經濟困境（<a href="https://www.frontiersin.org/journals/blockchain/articles/10.3389/fbloc.2025.1644115/full" target="_blank" rel="noopener noreferrer">Frontiers in Blockchain, 2025</a>），跨機構許可制 Swarm Learning 具備極為清晰且穩健的 B2B 經濟閉環。首先，在<strong>鏈上成本</strong>面，許可制 Besu 聯盟鏈採零 Gas 設定，且每秒交易量低於 0.1 TPS，單一機構僅需在現有院內伺服器中劃分輕量容器（如 2 vCPU、4 GB RAM）即可運行聯盟鏈節點，邊際維運與電力開銷微乎其微。其次，在<strong>誰來出錢與為何願意投入</strong>面，參與聯盟的各家醫院或工廠並非為了「出租閒置顯卡賺取微額現金租金」，而是出於明確的互惠誘因——<strong>各自貢獻本地無法外流的私密資料與算力，換取單靠自家小樣本永遠訓練不出的高精度臨床診斷或工業品管模型</strong>（例如表 1 中跨院骨折辨識達 86.8%、跨廠 non-IID 故障分類提升 +69.4%）。這種以「共享模型價值」驅動的誘因，徹底免除了二級市場代幣崩盤的系統性風險。
+    </p>
+
+    <h3>4.2 對應「道・法・術・器」與區塊鏈經濟七大設計原則</h3>
+    <p class="measure">
+      將本架構放回課程理論框架檢核，其結構完整性清楚可見。在<strong>「道・法・術・器」</strong>四維度上：<strong>道（信任本源）</strong>來自聯盟成員實名簽章、QBFT 拜占庭共識與內容定址雜湊的密碼學確定性；<strong>法（方向價值）</strong>在於打破跨院資料孤島、實現平等治理並兼顧病患隱私法規；<strong>術（實作作用）</strong>在於合約狀態機協調、私有鏈下權重交換與動態超時重選的職責解耦；<strong>器（工具堆疊）</strong>則為 Hyperledger Besu、Solidity、私有 IPFS/mTLS 與 PyTorch。
+    </p>
+    <div class="two-col">
+      <div class="col-entry">
+        <h4>高度契合之原則（可靠度、權力分散、安全與權益）</h4>
+        <p>透過聯盟鏈不可竄改稽核紀錄確立<strong>網路可靠度（Network Integrity）</strong>與跨機構模型貢獻之<strong>權益保障（Rights Preserved）</strong>；透過每輪動態輪換 Merge Leader 與超時重選落實<strong>分散式權力（Distributed Power）</strong>；並結合實名白名單、mTLS 與 Trimmed Mean 強化<strong>網路安全（Security）</strong>。</p>
+      </div>
+      <div class="col-entry navy">
+        <h4>須持續權衡之原則（隱私、誘因與普惠）</h4>
+        <p>在<strong>個人隱私（Privacy）</strong>上，須誠實權衡 DP-SGD 雜訊強度與模型精度折損；在<strong>誘因（Value as Incentive）</strong>上，聯盟須於鏈下契約或鏈上貢獻紀錄中防範「只下載不訓練」的搭便車機構；而在<strong>普惠（Inclusion）</strong>上，去商業授權的開源設計正大幅降低區域醫院與中小企業加入協作的財務門檻。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 5 (Dark Band): Planned Lightweight Demo Design -->
+  <section class="band-demo">
+    <h2>第五章、輕量概念驗證實驗規劃（Planned Lightweight Demo）</h2>
+    <p class="measure">
+      為在有限的學期開發資源下，具體驗證第三章所提之「去商業綁定開源 Swarm Learning 架構」在功能正確性與容錯機制上的可行性，本研究規劃一套<strong>單機可重現、無須昂貴雲端叢集</strong>之輕量概念驗證（Minimal Demo）。本階段先確立實驗架構、資料集與評估指標，實際程式碼與實測數據將於後續實作階段補齊並嵌入本報告。
+    </p>
+
+    <h3>5.1 最小可行實驗環境規格</h3>
+    <p class="measure">
+      實驗將於單一開發主機上模擬 <strong>4 家獨立機構節點（Node 1–4）</strong>，包含：<strong>（1）本地 EVM 測試鏈</strong>（以 Anvil／Hardhat 模擬零 Gas 許可制聯盟鏈，部署本研究撰寫之 <span class="mono">SwarmCoordinator.sol</span> 合約）；<strong>（2）本地私有存儲模擬層</strong>（計算每個 <span class="mono">.pt</span> 權重檔之 SHA-256 雜湊並以 <span class="mono">bytes32</span> 上鏈）；<strong>（3）PyTorch 訓練腳本</strong>（以小型卷積神經網路訓練輕量影像基準資料集，如 MNIST 或 MedMNIST 醫療影像子集，採 non-IID 資料切分模擬各院病例分布差異）。
+    </p>
+
+    <div class="demo-grid">
+      <div class="demo-col">
+        <div class="demo-col-title">實驗一｜正常輪換與鏈上開銷量測</div>
+        <p>連續執行 10–15 輪協作訓練，驗證 4 個節點是否能依合約事件自動輪流擔任 Merge Leader、完成權重雜湊校驗與全域模型更新，並記錄每輪合約交易 Gas 消耗與同步延遲佔比。</p>
+      </div>
+      <div class="demo-col">
+        <div class="demo-col-title">實驗二｜Leader 掉線與超時重選容錯</div>
+        <p>於指定輪次（例如第 5 輪）刻意強制終止當選 Merge Leader 之節點進程，驗證其餘節點是否能在超過 <span class="mono">deadlineBlock</span> 後成功觸發 <span class="mono">triggerReelection()</span> 並由備援節點無縫接手完成聚合。</p>
+      </div>
+      <div class="demo-col">
+        <div class="demo-col-title">實驗三｜收斂對照與抗投毒效果</div>
+        <p>對照「單院本地訓練」、「正常 Swarm Learning（FedAvg）」與「單節點異常干擾下之 Trimmed Mean 聚合」三組測試集準確率曲線，驗證跨院協作增益與強健聚合防護效果。</p>
+      </div>
+    </div>
+
+    <p class="demo-note">
+      <strong>實作進度註記：</strong>本章節為概念驗證之實驗設計與評估規格；實際 Solidity 智能合約程式碼、Python 模擬腳本、執行終端日誌截圖與實測準確率／延遲曲線圖，將於下一階段完成 Demo 後直接補入作為附錄與實測結果分析。
+    </p>
+  </section>
+
+  <!-- Chapter 6: Conclusion & Limitations -->
+  <section class="sec">
+    <h2>第六章、結論、研究限制與未來展望</h2>
+    <p class="measure">
+      本研究從批判性檢視「分散式算力是否真的需要區塊鏈」出發，透過 Peck (2017) 決策樹排除了適合中心化管理的單一組織場景，精準鎖定<strong>跨機構高隱私 AI 協作（Swarm Learning）</strong>作為最具合規剛需與現實說服力的研究方向。透過對 2021 至 2026 年臨床與工業實證文獻的系統回顧，本文證實 Swarm Learning 在消除中央參數伺服器單點故障、維護資料主權與提升 non-IID 模型準確率方面已具充分實證基礎，並進一步指出官方 HPE 商業框架的授權綁定與原生密碼學隱私缺口。
+    </p>
+    <p class="measure">
+      據此，本報告提出一套基於許可制 EVM（Hyperledger Besu）、私有加密鏈下存儲、合約超時重選狀態機與強健聚合的開源參考架構，並完成輕量驗證實驗規劃。同時，本研究亦誠實認知兩項外部限制：其一，區塊鏈無法取代跨機構前置的電子病歷或工業資料標準化工程；其二，在大規模參數量之深度模型下，如何在差分隱私雜訊、通訊頻寬與診斷準確率之間取得最佳平衡，以及如何於聯盟層導入更精細的貢獻度量化以杜絕搭便車行為，仍是值得持續深化的研究課題。
+    </p>
+  </section>
+
+  <!-- References -->
+  <section class="sec">
+    <h2>參考文獻</h2>
+    <ol class="ref-list">
+      <li>Warnat-Herresthal, S., Schultze, H., Shastry, K. L., et al. (2021). Swarm Learning for decentralized and confidential clinical machine learning. <em>Nature</em>, 594(7862), 265–270. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8189907/" target="_blank" rel="noopener noreferrer">https://pmc.ncbi.nlm.nih.gov/articles/PMC8189907/</a></li>
+      <li>Saldanha, O. L., Quirke, P., West, N. P., et al. (2022). Swarm learning for decentralized artificial intelligence in cancer histopathology. <em>Nature Medicine</em>, 28(6), 1232–1239. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9205774/" target="_blank" rel="noopener noreferrer">https://pmc.ncbi.nlm.nih.gov/articles/PMC9205774/</a></li>
+      <li>McMahan, B., Moore, E., Ramage, D., Hampson, S., &amp; y Arcas, B. A. (2017). Communication-Efficient Learning of Deep Networks from Decentralized Data (FedAvg). <em>AISTATS 2017</em>. <a href="https://arxiv.org/abs/1602.05629" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/1602.05629</a></li>
+      <li>Swarm Learning: A Survey of Concepts, Applications, and Trends. (2025). <em>arXiv:2405.00556v2</em>. <a href="https://arxiv.org/html/2405.00556v2" target="_blank" rel="noopener noreferrer">https://arxiv.org/html/2405.00556v2</a></li>
+      <li>Swarm learning network for privacy-preserving and collaborative orthopedic fracture diagnosis across 4 independent hospitals. (2025). <em>Frontiers in Medicine</em>, 12, 1534117. <a href="https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2025.1534117/full" target="_blank" rel="noopener noreferrer">https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2025.1534117/full</a></li>
+      <li>Privacy-preserving decentralized learning methods for biomedical applications. (2024). <em>PMC11408144</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11408144/" target="_blank" rel="noopener noreferrer">https://pmc.ncbi.nlm.nih.gov/articles/PMC11408144/</a></li>
+      <li>Swarm Learning for Secure and Effective Industrial Federated Big Data Analytics (IFBDAchain). (2026). <em>ResearchGate</em>. <a href="https://www.researchgate.net/publication/383539423_Swarm_Learning_for_Secure_and_Effective_Industrial_Federated_Big_Data_Analytics" target="_blank" rel="noopener noreferrer">ResearchGate:383539423</a></li>
+      <li>Blockchain-Based Continuous Knowledge Transfer in Decentralized Edge Computing. (2023). <em>MDPI Electronics</em>, 12(5), 1154. <a href="https://www.mdpi.com/2079-9292/12/5/1154" target="_blank" rel="noopener noreferrer">https://www.mdpi.com/2079-9292/12/5/1154</a></li>
+      <li>Decentralized Federated Learning: A Survey and Perspective. (2024). <em>arXiv:2306.01603v2</em>. <a href="https://arxiv.org/html/2306.01603v2" target="_blank" rel="noopener noreferrer">https://arxiv.org/html/2306.01603v2</a></li>
+      <li>Privacy-preserving federated credit risk models (DP, HE, and Swarm Learning privacy analysis). (2026). <em>PMC12864762</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12864762/" target="_blank" rel="noopener noreferrer">https://pmc.ncbi.nlm.nih.gov/articles/PMC12864762/</a></li>
+      <li>Blockchain-Based Swarm Learning for the Mitigation of Gradient Leakage in Federated Learning. (2023). <em>IEEE Access</em>, 11, 16549–16556. <a href="https://www.researchgate.net/publication/368579194_Blockchain-based_Swarm_Learning_for_the_mitigation_of_Gradient_Leakage_in_Federated_Learning" target="_blank" rel="noopener noreferrer">ResearchGate:368579194</a></li>
+      <li>Galeon Clinical AI Briefing. (2026). <em>Structured Health Data: The Prerequisite for Clinical AI</em> (citing 2024 French Ministry of Health EHR survey). <a href="https://www.galeon.care/blog/structured-health-data-clinical-ai-2026" target="_blank" rel="noopener noreferrer">https://www.galeon.care/blog/structured-health-data-clinical-ai-2026</a></li>
+      <li>Frontiers in Blockchain. (2025). <em>Decentralized Physical Infrastructure Networks (DePIN) Tokenomics</em>. <a href="https://www.frontiersin.org/journals/blockchain/articles/10.3389/fbloc.2025.1644115/full" target="_blank" rel="noopener noreferrer">https://www.frontiersin.org/journals/blockchain/articles/10.3389/fbloc.2025.1644115/full</a></li>
+      <li>Ethereum Improvement Proposals &amp; Technical Benchmarks: <a href="https://eips.ethereum.org/EIPS/eip-1087" target="_blank" rel="noopener noreferrer">EIP-1087 (SSTORE Gas)</a>; <a href="https://discuss.ipfs.tech/t/best-practices-for-storing-cidv1s-in-evm-smart-contracts/19399" target="_blank" rel="noopener noreferrer">IPFS Forums CIDv1 Storage (2025)</a>; <a href="https://www.spark.money/tools/solana-vs-ethereum-for-stablecoins" target="_blank" rel="noopener noreferrer">Spark L2 Finality (2026)</a>.</li>
+      <li>Peck, M. E. (2017). Do You Need a Blockchain? <em>IEEE Spectrum</em>, Oct 2017, p. 35.</li>
+    </ol>
+  </section>
+
+</main>
+</body>
+</html>
