@@ -1,9 +1,4 @@
-# 去商業綁定之許可制區塊鏈群聯學習研究：文獻綜述、架構細節檢視與輕量實作驗證
-
-> **Open-Source Permissioned Swarm Learning for Cross-Institutional Collaborative AI: A Literature Review, Hyperledger Besu / QBFT Deep-Dive, and Lightweight Implementation Verification**
-> （115-1 區塊鏈課程期末完整書面報告・含 Demo 實測結果與課堂提問釐清）
-
----
+# 去商業綁定之許可制區塊鏈群聯學習
 
 ## 摘要
 
@@ -39,7 +34,7 @@ Google 研究團隊於 2017 年提出之聯邦學習（Federated Learning, FL）
 4. **有可信賴的第三方嗎？（No）**：醫院不願將模型主導權託管給單一科技巨頭；跨國醫療合作時亦無單一政府可跨國託管。
 5. **資料需要隱私嗎？（Yes）**：醫療訓練紀錄、參與成員名單與模型權重高度敏感，嚴禁暴露於公開無許可網路。
 
-循此嚴謹推導，跨機構 AI 協作精準落於決策樹之**「可以用私有鏈（許可制聯盟鏈）」**終點——採用**實名制聯盟成員**、**無須挖礦亦無須發行代幣**，其核心價值直接體現於「以平等協作換取單靠自家小樣本永遠訓練不出的高精度 AI 模型」。
+循此嚴謹推導，跨機構 AI 協作精準落於決策樹之**可以用私有鏈（許可制聯盟鏈）」**終點——採用**實名制聯盟成員**、**無須挖礦亦無須發行代幣**，其核心價值直接體現於「以平等協作換取單靠自家小樣本永遠訓練不出的高精度 AI 模型」。
 
 ---
 
@@ -86,7 +81,7 @@ Google 研究團隊於 2017 年提出之聯邦學習（Federated Learning, FL）
 
 ## 第三章、去商業綁定之開源架構設計與核心技術釐清
 
-針對前述「缺口一」與「缺口二」，並回應課堂報告後老師提出之三大技術追問（Hyperledger Besu 細節、QBFT 驗簽主體、梯度投毒防禦邊界），本章詳述本研究提出之開源架構與底層機制。
+針對前述「缺口一」與「缺口二」，詳述本研究提出之開源架構與底層機制。
 
 ### 3.1 底層區塊鏈選型與效能 SLA 評估
 
@@ -100,7 +95,7 @@ Google 研究團隊於 2017 年提出之聯邦學習（Federated Learning, FL）
 
 在效能容忍度（SLA）方面，`[本文假設估算]` 若 10 家醫院聯盟每輪本地 GPU 訓練耗時 5 分鐘（300 秒），各院於輪末提交 1 筆權重雜湊，全網所需吞吐量僅約 `10 / 300 ≈ 0.033 TPS`；相較於 300 秒的本地計算時間，1–2 秒的鏈上確認延遲佔比低於 **0.7%**，區塊鏈顯然非效能瓶頸。
 
-### 3.2 Hyperledger Besu 底層細節檢視（回應課堂提問一）
+### 3.2 Hyperledger Besu 底層細節檢視
 
 Hyperledger Besu 是 Linux Foundation Decentralized Trust 旗下以 Java 實作、採 **Apache 2.0 授權**之企業級開源以太坊客戶端。本研究之所以能以 Besu 徹底移除 HPE 的封閉 License Server，關鍵在於以下四項底層機制（完整設定檔見 `demo/besu/`）：
 
@@ -116,7 +111,7 @@ Hyperledger Besu 是 Linux Foundation Decentralized Trust 旗下以 Java 實作�
      $$\text{extraData} = \text{RLP}\left([\text{Vanity},\ \text{Validators},\ \text{Vote},\ \text{Round},\ \text{CommitSeals}]\right)$$
    - 聯盟成員無須中心授權伺服器，僅透過聯盟多數投票（`qbft_proposeValidatorVote`）即可動態增減 Validator。
 
-### 3.3 QBFT 簽章驗證機制：到底是「誰來驗簽章」？（回應課堂提問二）
+### 3.3 QBFT 簽章驗證機制：誰來驗簽章？
 
 針對「去中心化聯盟裡沒有中央伺服器，到底由誰來驗簽章？」之疑問，必須釐清：**QBFT 並不存在單一「驗簽伺服器」；聯盟中的每一個 Validator 節點（以及所有同步區塊的觀察節點）都會各自獨立以 ECDSA（secp256k1）互相驗簽**。整個驗簽分為兩個層級：
 
@@ -168,7 +163,7 @@ stateDiagram-v2
     RE_ELECTING --> AGGREGATING: 記錄逾時並即時指派備援 Leader
 ```
 
-### 3.5 梯度投毒防禦機制與技術極限之誠實剖析（回應課堂提問三）
+### 3.5 梯度投毒防禦機制與技術極限剖析
 
 針對「到底怎麼防梯度投毒攻擊？」之核心疑問，本研究採取嚴謹且坦誠的工程界線分析，明確區分**「能做到什麼」**與**「現行輕量架構做不到什麼」**：
 
