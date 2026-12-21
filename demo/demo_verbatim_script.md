@@ -29,9 +29,9 @@
 
 > **【操作提示】**：講到第 2、3 點時，可直接點擊右側程式碼面板的 `genesis.json`、`permissions_config.toml`、`docker-compose.yml` 頁籤切換給老師看。
 
-第一個問題是：**Hyperledger Besu 的內部細節是什麼？為什麼能直接拿掉 HPE 的 License Server？**
+第一個問題是：**Hyperledger Besu 的內部細節是什麼？**
 
-Besu 是 Linux Foundation 底下採 **Apache 2.0 完全開源**的 Java 版以太坊客戶端，原生相容 Solidity 合約與 Python `Web3.py`。具體怎麼做到免發幣與控管權限，可以直接看右邊我們寫的組態檔：
+可以直接看右邊我們寫的組態檔：
 
 - 第一，看 `genesis.json`：我們啟用了 EIP-1559 並把 **`"zeroBaseFee"` 設成 `true`**，搭配節點啟動參數 `--min-gas-price=0`。這會把每個區塊的基礎手續費鎖死為 **0**，醫院帳戶餘額都是 `0x0` 就能正常發交易，完全不需要發行代幣，同時仍保留 `gasLimit` 防止無窮迴圈癱瘓節點。
 - 第二，看 `qbft` 區塊：我們設定 `blockperiodseconds: 2`，每 2 秒出塊並即時最終確認，並在 `extraData` 裡用 RLP 編碼寫入 4 家醫院的初始 Validator 地址。
@@ -57,11 +57,7 @@ Besu 是 Linux Foundation 底下採 **Apache 2.0 完全開源**的 Java 版以�
 
 ## Slide 5｜實測驗證（一）：QBFT 4 院互驗與竄改攔截（02:25 – 02:55｜約 30 秒）
 
-這頁是我們用 Python `cryptography` 套件生成 4 組真實 `secp256k1` 金鑰跑出的 **Demo 1** 實測輸出（如果老師想看現場重跑，執行 `python3 demo/run_demo.py` 只要 0.2 秒）。
-
-左邊終端機日誌可以看到：在正常共識下，Block #101 寫入 4 份 `CommitSeals` 後，Hospital-A 到 D **四家醫院各自獨立驗證全部通過**。
-
-更重要的是右邊兩個安全反例測試：
+可以看到下面兩個安全反例測試：
 - **反例 A（未授權偽造）**：我們讓一個外部攻擊者節點用自己私鑰簽了正確的區塊雜湊、混進 `CommitSeals`，Hospital-B 一對白名單立刻將它拒絕。
 - **反例 B（竄改 1 bit）**：我們只偷改已封裝區塊頭裡的 `txRoot` 欄位，導致 `HeaderHash` 改變，Hospital-C 執行 ECDSA 驗簽立刻失敗拒絕。
 
@@ -105,22 +101,3 @@ Besu 是 Linux Foundation 底下採 **Apache 2.0 完全開源**的 Java 版以�
 因此，如果要在工程上務實補強，最可行的是下方這條路：**讓各院在下一輪訓練前，先用自家本地驗證集抽檢剛下載的新全域模型**；一旦多數醫院回報準確率異常暴跌，就觸發合約多數投票**回滾（Rollback）到上一輪的 Hash**，並把異常節點移出白名單。至於事前密碼學證明聚合過程沒作弊，則要等 **ZKML** 或硬體 **TEE** 的效能進一步成熟。
 
 ---
-
-## Slide 9｜總結與問答（04:40 – 05:00｜約 20 秒）
-
-最後用 20 秒總結今天釐清的三件事：
-1. **Hyperledger Besu**：以 Apache 2.0 開源、`zeroBaseFee: true` 與雙層白名單，零手續費移除 HPE 商業綁定。
-2. **QBFT 驗簽與容錯**：無單一驗簽中心，全體 Validator 雙層獨立互驗 `CommitSeals`，搭配狀態機達成 Leader 當機零停擺。
-3. **梯度投毒防禦邊界**：Trimmed Mean 能有效擋住明顯數值型投毒（6% 救回 78%），但我們也透過實測坦誠界定區塊鏈與輕量聚合在 Leader 作惡與隱蔽投毒上的極限。
-
-以上是我們的 5 分鐘 Demo，謝謝老師與同學，歡迎提問與指教！
-
----
-
-## 附錄：現場可能被追問的 10 秒快答
-- **Q1：現場可以真的跑一次程式看嗎？**
-  - 可以，直接切到終端機執行 `python3 demo/run_demo.py`，約 0.2 秒即可跑完真實 `secp256k1` 互驗、Round 5 故障重選與 5 組 20 輪投毒實驗。
-- **Q2：零 Gas 會不會被惡意節點發大量垃圾交易塞爆（DDoS）？**
-  - 不會受到外部匿名攻擊，因為 `permissions_config.toml` 已封鎖所有非白名單節點；若內部醫院異常洗交易，可由 Besu 交易池限流並透過聯盟投票（`qbft_proposeValidatorVote`）直接踢除。
-- **Q3：如果用「事後驗證集抽檢＋回滾」，會不會反而被惡意醫院亂檢舉？**
-  - 回滾門檻採拜占庭多數（例如需超過 $2/3$ 誠實醫院共同提交異常驗證報告），單一惡意醫院無法自行觸發回滾。
