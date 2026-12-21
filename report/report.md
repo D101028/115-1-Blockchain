@@ -205,6 +205,7 @@ stateDiagram-v2
 ## 第五章、輕量概念驗證實作與實驗結果分析
 
 為實際驗證前述設計與三項課堂提問，本研究於 `demo/` 目錄完成一套單機免 GPU 即可於 1 秒內完整重現之輕量概念驗證系統。
+[Link to demo](https://github.com/D101028/115-1-Blockchain)
 
 ### 5.1 實作產出物一覽
 
@@ -276,3 +277,4 @@ stateDiagram-v2
 14. Ethereum Improvement Proposals & Technical Benchmarks: EIP-1087 (SSTORE Gas, https://eips.ethereum.org/EIPS/eip-1087); IPFS Forums CIDv1 Storage (2025, https://discuss.ipfs.tech/t/best-practices-for-storing-cidv1s-in-evm-smart-contracts/19399); Spark L2 Finality (2026, https://www.spark.money/tools/solana-vs-ethereum-for-stablecoins).
 15. Peck, M. E. (2017). Do You Need a Blockchain? *IEEE Spectrum*, Oct 2017, p. 35.
 16. Hyperledger Besu Official Documentation — QBFT Consensus, Zero-Gas Free Networks (`zeroBaseFee`), and Node/Account Permissioning. Linux Foundation Decentralized Trust. https://besu.hyperledger.org/
+17. D101028. (2026). Demo. Github. https://github.com/D101028/115-1-Blockchain
