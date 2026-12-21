@@ -30,6 +30,8 @@
 - [x] `demo/run_demo.py`（主實驗與簽章驗證腳本，已實測通過，耗時 0.174 秒）
 - [x] `demo/results.json` & `demo/demo_dashboard.html`（實測輸出與展示介面）
 - [x] `demo/demo_script_5min.md`（5 分鐘 Demo 展演腳本與老師 QA 速查）
+- [x] `demo/demo_slides.html`（完整 9 頁 16:9 互動式 HTML 投影片，含 Quick Review、Besu 程式碼切換頁籤、QBFT/FSM SVG 圖、互動投毒曲線圖與內建逐字稿抽屜 `S` 鍵）
+- [x] `demo/demo_verbatim_script.md`（逐頁對應 9 頁投影片之 5 分鐘口語逐字稿與現場操作提示）
 - [x] `report/report.md`（整合 `code_artifact.html`、投影片、講稿、三題補充釐清與實測數據之完整書面報告）
 
 ## 5. 實測關鍵數據備忘（方便快速核對）

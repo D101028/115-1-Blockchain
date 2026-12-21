@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>去商業綁定之許可制 Swarm Learning｜5 分鐘 Demo 投影片</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark: #0F172A;
+    --light: #FFFFFF;
+    --soft: #F8FAFC;
+    --ink: #0F172A;
+    --ink2: #334155;
+    --mute: #64748B;
+    --line: #E2E8F0;
+    --teal: #0F766E;
+    --teal-b: #14B8A6;
+    --teal-s: #F0FDFA;
+    --blue: #2563EB;
+    --blue-s: #EFF6FF;
+    --amber: #D97706;
+    --amber-s: #FFFBEB;
+    --red: #DC2626;
+    --red-s: #FEF2F2;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #090E1A;
+    font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Microsoft JhengHei', sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #stage-wrap {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #deck {
+    width: 1280px;
+    height: 720px;
+    position: relative;
+    overflow: hidden;
+    background: var(--light);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.58);
+    transform-origin: center center;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    width: 1280px;
+    height: 720px;
+    padding: 50px 72px 62px;
+    display: none;
+    flex-direction: column;
+    background: var(--light);
+  }
+
+  .slide.active {
+    display: flex;
+    animation: fadeUp 0.2s ease-out;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .slide.dark {
+    background: var(--dark);
+    color: #F8FAFC;
+    justify-content: center;
+  }
+
+  /* Header */
+  .hdr {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+  .kicker {
+    font-family: 'IBM Plex Mono', 'Noto Sans TC', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--teal);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .title {
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  .badge-time {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--mute);
+    background: var(--soft);
+    border: 1px solid var(--line);
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
+  /* Body Helpers */
+  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 24px; min-height: 0; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: stretch; }
+  .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+
+  .box {
+    background: var(--soft);
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .box.teal { background: var(--teal-s); border-color: #99F6E4; }
+  .box.blue { background: var(--blue-s); border-color: #BFDBFE; }
+  .box.amber { background: var(--amber-s); border-color: #FDE68A; }
+  .box.red { background: var(--red-s); border-color: #FECACA; }
+  .box.white { background: #FFFFFF; }
+  .box.dark { background: var(--dark); border-color: #1E293B; color: #F8FAFC; }
+
+  .big-num {
+    font-family: 'IBM Plex Mono', 'Noto Sans TC', monospace;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  .big-label {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--ink);
+    margin-top: 8px;
+  }
+  .sub-tag {
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--mute);
+    margin-top: 6px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 999px;
+    width: fit-content;
+  }
+  .pill.teal { background: #CCFBF1; color: var(--teal); }
+  .pill.blue { background: #DBEAFE; color: var(--blue); }
+  .pill.amber { background: #FEF3C7; color: #B45309; }
+  .pill.red { background: #FEE2E2; color: var(--red); }
+  .pill.dark { background: rgba(255,255,255,0.1); color: #5EEAD4; border: 1px solid rgba(94,234,212,0.3); }
+
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+
+  /* Minimal Code Tabs (Slide 3) */
+  .code-box {
+    background: #0F172A;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 1.5px solid #1E293B;
+  }
+  .code-tabs {
+    display: flex;
+    background: #1E293B;
+    padding: 10px 12px 0;
+    gap: 8px;
+  }
+  .code-tab {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: #94A3B8;
+    background: transparent;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+  }
+  .code-tab.active { background: #0F172A; color: #5EEAD4; }
+  .code-body {
+    display: none;
+    padding: 24px 26px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 15.5px;
+    line-height: 1.85;
+    color: #CBD5E1;
+    white-space: pre;
+    flex: 1;
+  }
+  .code-body.active { display: block; }
+  .hl-g { color: #5EEAD4; font-weight: 700; }
+  .hl-y { color: #FCD34D; font-weight: 700; }
+  .hl-b { color: #93C5FD; font-weight: 600; }
+  .hl-c { color: #64748B; }
+
+  /* Interactive Chart Legend (Slide 7) */
+  .leg-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #FFFFFF;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.15s;
+  }
+  .leg-btn:hover { border-color: #94A3B8; background: var(--soft); }
+  .leg-btn.selected { border-color: var(--ink); box-shadow: 0 4px 12px rgba(15,23,42,0.1); }
+  .leg-l { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; color: var(--ink); }
+  .swatch { width: 18px; height: 5px; border-radius: 3px; flex-shrink: 0; }
+  .leg-v { font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 700; }
+
+  /* Footer & Controls */
+  .ftr {
+    position: absolute;
+    left: 72px;
+    right: 72px;
+    bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--mute);
+  }
+  .slide.dark .ftr { color: #64748B; }
+
+  #progress-bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 4px;
+    background: var(--teal-b);
+    transition: width 0.25s ease;
+    z-index: 20;
+  }
+
+  #controls {
+    position: fixed;
+    right: 18px;
+    bottom: 16px;
+    display: flex;
+    gap: 6px;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.84);
+    backdrop-filter: blur(8px);
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+  }
+  #controls button {
+    background: transparent;
+    border: none;
+    color: #E2E8F0;
+    font-family: 'IBM Plex Mono', 'Noto Sans TC', sans-serif;
+    font-size: 12.5px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  #controls button:hover { background: rgba(255,255,255,0.14); }
+  #controls button.active { background: var(--teal); color: #FFFFFF; }
+  #page-indicator {
+    color: #94A3B8;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    padding: 5px 8px;
+  }
+
+  /* Speaker Notes Overlay (Toggle with S) */
+  #notes-drawer {
+    position: fixed;
+    left: 50%;
+    bottom: 64px;
+    transform: translateX(-50%);
+    width: min(920px, 92vw);
+    max-height: 30vh;
+    overflow-y: auto;
+    background: rgba(15, 23, 42, 0.96);
+    color: #F1F5F9;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 16px 22px;
+    z-index: 99;
+    display: none;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.5);
+  }
+  #notes-drawer.open { display: block; }
+  #notes-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: #5EEAD4;
+    font-family: 'IBM Plex Mono', 'Noto Sans TC', sans-serif;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 6px;
+  }
+  #notes-text { font-size: 15px; line-height: 1.75; color: #E2E8F0; white-space: pre-line; }
+
+  @media print {
+    html, body { overflow: visible; background: #FFFFFF; }
+    #stage-wrap { display: block; width: auto; height: auto; }
+    #deck { transform: none !important; width: auto; height: auto; box-shadow: none; overflow: visible; }
+    .slide { position: relative; display: flex !important; page-break-after: always; break-after: page; }
+    #controls, #notes-drawer, #progress-bar { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="stage-wrap">
+  <div id="deck">
+
+    <!-- ==================== SLIDE 1: COVER ==================== -->
+    <section class="slide dark active" data-time="00:00 – 00:20" data-note="老師、同學大家好。今天的 5 分鐘學期 Demo，我們先用半分鐘快速回顧專案目標與成果，接著直接針對上次報告老師提出的三個關鍵問題——Hyperledger Besu 細節、QBFT 誰來驗簽章、以及梯度投毒防禦的真實極限——用實作與數據逐一釐清。">
+      <div class="mono" style="font-size:15px;color:#5EEAD4;letter-spacing:0.1em;margin-bottom:20px;">
+        115-1 BLOCKCHAIN · 5-MIN DEMO
+      </div>
+      <h1 style="font-size:58px;font-weight:900;line-height:1.18;letter-spacing:-0.025em;">
+        去商業綁定之許可制<br>
+        <span style="color:#5EEAD4;">Swarm Learning</span>
+      </h1>
+      <div style="width:76px;height:5px;background:#14B8A6;border-radius:3px;margin:28px 0 36px;"></div>
+
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <span class="pill dark" style="font-size:16px;padding:9px 20px;">01 · Hyperledger Besu 細節</span>
+        <span class="pill dark" style="font-size:16px;padding:9px 20px;">02 · QBFT 誰來驗簽章</span>
+        <span class="pill dark" style="font-size:16px;padding:9px 20px;">03 · 梯度投毒攻防與極限</span>
+      </div>
+
+      <div class="ftr">
+        <span>← / → 切頁 · S 逐字稿 · F 全螢幕</span>
+        <span>01 / 09</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: QUICK REVIEW ==================== -->
+    <section class="slide" data-time="00:20 – 00:55" data-note="先快速回顧專案上下文。我們鎖定 4 到 20 家獨立醫院合練醫療 AI，資料不出院、無單一主導者，符合許可制聯盟鏈。為了解決 HPE 官方方案綁定商業 License Server 與缺乏抗投毒的問題，我們設計了開源三層架構：Besu 零 Gas 智能合約負責白名單、輪換與雜湊存證；私有鏈下存儲傳權重；各院本地訓練。下方是本次 Demo 的三個核心驗證結果。">
+      <div class="hdr">
+        <div>
+          <div class="kicker">Quick Review</div>
+          <h2 class="title">專案架構與本次驗證總覽</h2>
+        </div>
+        <span class="badge-time">00:20 – 00:55</span>
+      </div>
+
+      <div class="body">
+        <!-- Clean 3-Layer Visual Diagram -->
+        <div class="box white" style="padding:20px 28px;">
+          <svg viewBox="0 0 1080 185" width="100%">
+            <!-- Problem Tag -->
+            <rect x="0" y="22" width="215" height="140" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+            <text x="107" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#64748B">場景 · 4–20 家醫院</text>
+            <text x="107" y="96" text-anchor="middle" font-size="22" font-weight="900" fill="#0F172A">資料不出院</text>
+            <text x="107" y="130" text-anchor="middle" font-size="16" font-weight="700" fill="#DC2626">移除 HPE 授權綁定</text>
+
+            <path d="M 225 92 L 265 92" stroke="#0F766E" stroke-width="3"/>
+            <polygon points="258,84 258,100 272,92" fill="#0F766E"/>
+
+            <!-- Layer 1 -->
+            <rect x="280" y="12" width="796" height="48" rx="10" fill="#0F172A"/>
+            <text x="304" y="42" font-size="16" font-weight="900" fill="#5EEAD4">L1｜Besu / QBFT 協調合約</text>
+            <text x="580" y="42" font-size="15" font-weight="700" fill="#E2E8F0">白名單 · Leader 輪換 · bytes32 雜湊 · $0 Gas</text>
+
+            <!-- Layer 2 -->
+            <rect x="280" y="68" width="796" height="48" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+            <text x="304" y="98" font-size="16" font-weight="900" fill="#0F766E">L2｜私有鏈下存儲（IPFS / mTLS）</text>
+            <text x="580" y="98" font-size="15" font-weight="700" fill="#334155">Swarm Key 隔離公網 · 傳輸實體 .pt 權重</text>
+
+            <!-- Layer 3 -->
+            <rect x="280" y="124" width="796" height="48" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+            <text x="304" y="154" font-size="16" font-weight="900" fill="#1D4ED8">L3｜各院本地訓練（PyTorch）</text>
+            <text x="580" y="154" font-size="15" font-weight="700" fill="#334155">本地病歷不外流 · Trimmed Mean / DP-SGD</text>
+          </svg>
+        </div>
+
+        <!-- 3 Giant Hero Numbers -->
+        <div class="row-3">
+          <div class="box teal" style="align-items:center;text-align:center;">
+            <div class="big-num" style="color:var(--teal);">4 / 4</div>
+            <div class="big-label">QBFT 獨立互驗</div>
+            <div class="sub-tag">偽造與 1-bit 竄改 100% 拒絕</div>
+          </div>
+          <div class="box blue" style="align-items:center;text-align:center;">
+            <div class="big-num" style="color:var(--blue);">0 人工</div>
+            <div class="big-label">Round 5 當機重選</div>
+            <div class="sub-tag">超時自動 <span class="mono">RE_ELECTING</span> 接手</div>
+          </div>
+          <div class="box amber" style="align-items:center;text-align:center;">
+            <div class="big-num" style="color:var(--amber);">6% → 78%</div>
+            <div class="big-label">Trimmed Mean 救回</div>
+            <div class="sub-tag">同時揭露 Leader 作惡極限 (18.8%)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ftr">
+        <span>去商業綁定之許可制 Swarm Learning</span>
+        <span>02 / 09</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: Q1 BESU ==================== -->
+    <section class="slide" data-time="00:55 – 01:40" data-note="回應第一題：Hyperledger Besu 細節檢視。Besu 是 Apache 2.0 完全開源的企業級 EVM 客戶端。右邊頁籤直接展示三個關鍵設定：第一，genesis.json 設 zeroBaseFee 為 true 搭配啟動參數 min-gas-price=0，做到免發幣、零 Gas；第二，qbft 區塊設 2 秒出塊並以 RLP 編碼寫入 4 院 Validator；第三，permissions_config.toml 的雙層白名單限制節點連線與帳戶發交易，直接取代 HPE 的封閉 License Server。">
+      <div class="hdr">
+        <div>
+          <div class="kicker">Question 01 · Hyperledger Besu</div>
+          <h2 class="title">如何用 Besu 移除 License Server？</h2>
+        </div>
+        <span class="badge-time">00:55 – 01:40</span>
+      </div>
+
+      <div class="body">
+        <div class="row-2" style="flex:1;">
+          <!-- Visual Left: Replace Diagram + 3 Giant Badges -->
+          <div style="display:flex;flex-direction:column;gap:18px;justify-content:space-between;">
+            <div class="box white" style="padding:18px 22px;">
+              <svg viewBox="0 0 500 92" width="100%">
+                <rect x="4" y="10" width="205" height="72" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+                <text x="106" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#DC2626">HPE 商業方案</text>
+                <text x="106" y="65" text-anchor="middle" font-size="18" font-weight="900" fill="#991B1B">✗ License Server</text>
+
+                <path d="M 218 46 L 274 46" stroke="#0F766E" stroke-width="3.5"/>
+                <polygon points="266,37 266,55 282,46" fill="#0F766E"/>
+
+                <rect x="288" y="10" width="208" height="72" rx="12" fill="#F0FDFA" stroke="#0F766E" stroke-width="2.5"/>
+                <text x="392" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#0F766E">Hyperledger Besu</text>
+                <text x="392" y="65" text-anchor="middle" font-size="18" font-weight="900" fill="#0F172A">✓ 開源白名單共治</text>
+              </svg>
+            </div>
+
+            <div class="box teal" style="padding:20px 26px;">
+              <div class="mono" style="font-size:14px;font-weight:700;color:var(--teal);">ZERO-GAS NETWORK</div>
+              <div style="font-size:28px;font-weight:900;margin-top:4px;">$0 手續費 · 免發幣</div>
+              <div class="sub-tag"><span class="mono">zeroBaseFee: true</span> ＋ <span class="mono">--min-gas-price=0</span></div>
+            </div>
+
+            <div class="box blue" style="padding:20px 26px;">
+              <div class="mono" style="font-size:14px;font-weight:700;color:var(--blue);">DUAL PERMISSIONING</div>
+              <div style="font-size:28px;font-weight:900;margin-top:4px;">節點 ＋ 帳戶雙層白名單</div>
+              <div class="sub-tag"><span class="mono">nodes-allowlist</span> · <span class="mono">accounts-allowlist</span></div>
+            </div>
+
+            <div class="box" style="padding:18px 26px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:22px;font-weight:900;">Apache 2.0 開源 EVM</span>
+                <span class="pill teal">2s 出塊 · Solidity 相容</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Minimal Code Highlight -->
+          <div class="code-box">
+            <div class="code-tabs">
+              <button class="code-tab active" data-target="t-gen">genesis.json</button>
+              <button class="code-tab" data-target="t-perm">permissions.toml</button>
+              <button class="code-tab" data-target="t-doc">docker-compose</button>
+            </div>
+<pre id="t-gen" class="code-body active">{
+  <span class="hl-b">"config"</span>: {
+    <span class="hl-b">"londonBlock"</span>: 0,
+    <span class="hl-y">"zeroBaseFee": true</span>,        <span class="hl-c">// 鎖死 $0 Gas</span>
+    <span class="hl-b">"qbft"</span>: {
+      <span class="hl-g">"blockperiodseconds": 2</span>,  <span class="hl-c">// 2 秒最終確認</span>
+      <span class="hl-b">"requesttimeoutseconds"</span>: 4
+    }
+  },
+  <span class="hl-c">// RLP([Vanity, 4 院 Validators, Vote, Round, Seals])</span>
+  <span class="hl-b">"extraData"</span>: <span class="hl-g">"0xf89aa0...941111...944444..."</span>,
+  <span class="hl-b">"alloc"</span>: { <span class="hl-b">"0x1111..."</span>: { <span class="hl-b">"balance"</span>: <span class="hl-y">"0x0"</span> } }
+}</pre>
+<pre id="t-perm" class="code-body"><span class="hl-c"># 僅實名醫院能連線與送交易</span>
+
+<span class="hl-y">nodes-allowlist</span> = [
+  <span class="hl-g">"enode://&lt;Hospital-A&gt;@172.16.239.11:30303"</span>,
+  <span class="hl-g">"enode://&lt;Hospital-B&gt;@172.16.239.12:30303"</span>,
+  <span class="hl-g">"enode://&lt;Hospital-C&gt;@172.16.239.13:30303"</span>,
+  <span class="hl-g">"enode://&lt;Hospital-D&gt;@172.16.239.14:30303"</span>
+]
+
+<span class="hl-y">accounts-allowlist</span> = [
+  <span class="hl-g">"0x1111..."</span>, <span class="hl-g">"0x2222..."</span>, <span class="hl-g">"0x3333..."</span>, <span class="hl-g">"0x4444..."</span>
+]</pre>
+<pre id="t-doc" class="code-body"><span class="hl-c"># 每家醫院各自運行 1 台 Besu Validator</span>
+
+<span class="hl-b">image</span>: <span class="hl-g">hyperledger/besu:latest</span>
+<span class="hl-b">command</span>:
+  - --genesis-file=/config/genesis.json
+  - <span class="hl-y">--min-gas-price=0</span>
+  - <span class="hl-g">--permissions-nodes-config-file-enabled=true</span>
+  - <span class="hl-g">--permissions-accounts-config-file-enabled=true</span>
+  - --rpc-http-api=ETH,NET,QBFT,PERM</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="ftr">
+        <span>點擊右側頁籤切換組態檔</span>
+        <span>03 / 09</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: Q2 QBFT VERIFICATION ==================== -->
+    <section class="slide" data-time="01:40 – 02:25" data-note="回應第二題：QBFT 沒有中央伺服器，到底是誰來驗簽章？答案是沒有單一驗簽中心——聯盟中「全體 Validator（及同步節點）」都以 ECDSA secp256k1 互相獨立驗簽，分成兩層：交易層驗 msg.sender 白名單；共識層走 PRE-PREPARE、PREPARE、COMMIT 三階段，收齊至少 3 份（floor(2N/3)+1）65-byte CommitSeals 寫入 extraData，任何節點收到區塊直接 ecrecover 自證。">
+      <div class="hdr">
+        <div>
+          <div class="kicker">Question 02 · QBFT Signature Verification</div>
+          <h2 class="title">QBFT 誰來驗簽章？</h2>
+        </div>
+        <span class="badge-time">01:40 – 02:25</span>
+      </div>
+
+      <div class="body" style="gap:20px;">
+        <!-- Giant Answer Banner -->
+        <div class="box dark" style="padding:18px 30px;flex-direction:row;align-items:center;justify-content:space-between;">
+          <div style="font-size:26px;font-weight:900;">
+            無單一驗簽中心 — <span style="color:#5EEAD4;">全體 Validator 互相獨立驗簽</span>
+          </div>
+          <span class="pill dark mono" style="font-size:15px;">Quorum = ⌊2N/3⌋ + 1 = 3 / 4</span>
+        </div>
+
+        <!-- Big Visual SVG Diagram -->
+        <div class="box white" style="flex:1;padding:18px 24px;">
+          <svg viewBox="0 0 1090 360" width="100%" height="100%">
+            <!-- Layer 1 Strip -->
+            <rect x="0" y="4" width="1090" height="74" rx="12" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+            <rect x="14" y="16" width="150" height="50" rx="8" fill="#0F766E"/>
+            <text x="89" y="47" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF">層級一｜交易層</text>
+            <text x="196" y="47" font-size="20" font-weight="900" fill="#0F172A">醫院私鑰簽交易</text>
+            <path d="M 358 41 L 414 41" stroke="#0F766E" stroke-width="3"/>
+            <polygon points="407,33 407,49 421,41" fill="#0F766E"/>
+            <text x="440" y="47" font-size="20" font-weight="900" fill="#0F766E">全體節點各自 ecrecover(msg.sender)</text>
+            <path d="M 800 41 L 856 41" stroke="#0F766E" stroke-width="3"/>
+            <polygon points="849,33 849,49 863,41" fill="#0F766E"/>
+            <rect x="875" y="18" width="196" height="46" rx="8" fill="#CCFBF1"/>
+            <text x="973" y="47" text-anchor="middle" font-size="17" font-weight="900" fill="#0F766E">白名單通過 ✓</text>
+
+            <!-- Layer 2 Main Visual -->
+            <rect x="0" y="98" width="1090" height="256" rx="14" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="2"/>
+            <rect x="14" y="112" width="176" height="36" rx="8" fill="#1E3A5F"/>
+            <text x="102" y="135" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">層級二｜QBFT 共識層</text>
+
+            <!-- 4-Node Mesh Visual on Left -->
+            <circle cx="115" cy="245" r="30" fill="#0F172A"/><text x="115" y="251" text-anchor="middle" font-size="15" font-weight="900" fill="#5EEAD4">院 A</text>
+            <circle cx="245" cy="195" r="28" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.5"/><text x="245" y="201" text-anchor="middle" font-size="15" font-weight="900" fill="#0F766E">院 B</text>
+            <circle cx="245" cy="295" r="28" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.5"/><text x="245" y="301" text-anchor="middle" font-size="15" font-weight="900" fill="#0F766E">院 C</text>
+            <circle cx="115" cy="318" r="24" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/><text x="115" y="324" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">院 D</text>
+            <line x1="143" y1="234" x2="217" y2="204" stroke="#0F766E" stroke-width="2.2"/>
+            <line x1="143" y1="256" x2="217" y2="286" stroke="#0F766E" stroke-width="2.2"/>
+            <line x1="245" y1="223" x2="245" y2="267" stroke="#0F766E" stroke-width="2.2"/>
+            <line x1="138" y1="312" x2="218" y2="300" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <text x="180" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="#0F766E">ECDSA 互驗</text>
+
+            <!-- 3 Phases + ExtraData -->
+            <rect x="315" y="168" width="175" height="156" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+            <text x="402" y="200" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" font-weight="700" fill="#0F766E">STEP 1</text>
+            <text x="402" y="236" text-anchor="middle" font-size="20" font-weight="900" fill="#0F172A">PRE-PREPARE</text>
+            <text x="402" y="274" text-anchor="middle" font-size="15" font-weight="700" fill="#475569">Proposer 提案</text>
+            <text x="402" y="300" text-anchor="middle" font-size="14" font-weight="700" fill="#0F766E">全體驗簽提案者</text>
+
+            <path d="M 494 246 L 520 246" stroke="#0F766E" stroke-width="3"/>
+            <polygon points="514,238 514,254 527,246" fill="#0F766E"/>
+
+            <rect x="530" y="168" width="175" height="156" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+            <text x="617" y="200" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" font-weight="700" fill="#0F766E">STEP 2</text>
+            <text x="617" y="236" text-anchor="middle" font-size="20" font-weight="900" fill="#0F172A">PREPARE</text>
+            <text x="617" y="274" text-anchor="middle" font-size="15" font-weight="700" fill="#475569">廣播互驗簽章</text>
+            <text x="617" y="300" text-anchor="middle" font-size="15" font-weight="900" fill="#0F766E">收齊 ≥ 3 份</text>
+
+            <path d="M 709 246 L 735 246" stroke="#2563EB" stroke-width="3"/>
+            <polygon points="729,238 729,254 742,246" fill="#2563EB"/>
+
+            <rect x="745" y="168" width="320" height="156" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+            <text x="905" y="200" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" font-weight="700" fill="#2563EB">STEP 3 · SELF-VERIFY</text>
+            <text x="905" y="236" text-anchor="middle" font-size="21" font-weight="900" fill="#0F172A">CommitSeals → extraData</text>
+            <text x="905" y="274" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1E3A5F">≥ 3 份 65-byte ECDSA 封簽</text>
+            <text x="905" y="302" text-anchor="middle" font-size="15.5" font-weight="900" fill="#2563EB">任何節點皆可獨立 ecrecover 自證</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="ftr">
+        <span>去商業綁定之許可制 Swarm Learning</span>
+        <span>04 / 09</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: DEMO 1 VISUAL TEST BOARD ==================== -->
+    <section class="slide" data-time="02:25 – 02:55" data-note="這頁展示我們用真實 secp256k1 金鑰執行的 Demo 1 實測結果：左邊是正常共識 Block #101，4 家醫院各自獨立驗證 CommitSeals 全數通過；中間安全反例 A 把外部攻擊者偽造簽章塞進去，Hospital-B 立刻以白名單拒絕；右邊安全反例 B 偷改區塊頭 1 個 bit，Hospital-C 驗簽失敗立即拒絕。">
+      <div class="hdr">
+        <div>
+          <div class="kicker">Live Demo 01 · Real secp256k1 Test</div>
+          <h2 class="title">實測一：QBFT 互驗 × 攻擊攔截矩陣</h2>
+        </div>
+        <span class="badge-time">02:25 – 02:55</span>
+      </div>
+
+      <div class="body">
+        <div class="row-3" style="flex:1;">
+          <!-- Test 1: Normal -->
+          <div class="box teal" style="justify-content:space-between;">
+            <div>
+              <span class="pill teal">PASS · 正常共識</span>
+              <div style="font-size:28px;font-weight:900;margin-top:14px;">Block #101 互驗</div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0;">
+              <div style="background:#FFFFFF;border:2px solid #0F766E;border-radius:10px;padding:14px;text-align:center;">
+                <div style="font-size:15px;font-weight:700;color:var(--mute);">Hospital-A</div>
+                <div style="font-size:24px;font-weight:900;color:var(--teal);margin-top:2px;">✓ PASS</div>
+              </div>
+              <div style="background:#FFFFFF;border:2px solid #0F766E;border-radius:10px;padding:14px;text-align:center;">
+                <div style="font-size:15px;font-weight:700;color:var(--mute);">Hospital-B</div>
+                <div style="font-size:24px;font-weight:900;color:var(--teal);margin-top:2px;">✓ PASS</div>
+              </div>
+              <div style="background:#FFFFFF;border:2px solid #0F766E;border-radius:10px;padding:14px;text-align:center;">
+                <div style="font-size:15px;font-weight:700;color:var(--mute);">Hospital-C</div>
+                <div style="font-size:24px;font-weight:900;color:var(--teal);margin-top:2px;">✓ PASS</div>
+              </div>
+              <div style="background:#FFFFFF;border:2px solid #0F766E;border-radius:10px;padding:14px;text-align:center;">
+                <div style="font-size:15px;font-weight:700;color:var(--mute);">Hospital-D</div>
+                <div style="font-size:24px;font-weight:900;color:var(--teal);margin-top:2px;">✓ PASS</div>
+              </div>
+            </div>
+
+            <div class="mono" style="font-size:15px;font-weight:700;color:var(--teal);text-align:center;">
+              4 / 4 合法 CommitSeals (≥ 3)
+            </div>
+          </div>
+
+          <!-- Test 2: Rogue -->
+          <div class="box amber" style="justify-content:space-between;text-align:center;">
+            <div style="display:flex;flex-direction:column;align-items:center;">
+              <span class="pill amber">反例 A · 偽造簽章</span>
+              <div style="font-size:28px;font-weight:900;margin-top:14px;">未授權節點混入</div>
+            </div>
+
+            <svg viewBox="0 0 260 150" width="100%" style="margin:10px 0;">
+              <rect x="20" y="18" width="220" height="46" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+              <text x="130" y="47" text-anchor="middle" font-size="16" font-weight="900" fill="#B45309">Rogue 節點私鑰簽章</text>
+              <line x1="130" y1="64" x2="130" y2="92" stroke="#D97706" stroke-width="3"/>
+              <polygon points="122,86 138,86 130,98" fill="#D97706"/>
+              <rect x="20" y="100" width="220" height="42" rx="10" fill="#B45309"/>
+              <text x="130" y="127" text-anchor="middle" font-size="17" font-weight="900" fill="#FFFFFF">✗ 不在白名單 → 拒絕</text>
+            </svg>
+
+            <div class="big-num" style="font-size:34px;color:#B45309;">100% 攔截</div>
+          </div>
+
+          <!-- Test 3: Tamper -->
+          <div class="box red" style="justify-content:space-between;text-align:center;">
+            <div style="display:flex;flex-direction:column;align-items:center;">
+              <span class="pill red">反例 B · 區塊竄改</span>
+              <div style="font-size:28px;font-weight:900;margin-top:14px;">區塊頭偷改 1 bit</div>
+            </div>
+
+            <svg viewBox="0 0 260 150" width="100%" style="margin:10px 0;">
+              <rect x="20" y="18" width="220" height="46" rx="10" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/>
+              <text x="130" y="47" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="15" font-weight="700" fill="#DC2626">txRoot 改 1 bit → Hash 變</text>
+              <line x1="130" y1="64" x2="130" y2="92" stroke="#DC2626" stroke-width="3"/>
+              <polygon points="122,86 138,86 130,98" fill="#DC2626"/>
+              <rect x="20" y="100" width="220" height="42" rx="10" fill="#DC2626"/>
+              <text x="130" y="127" text-anchor="middle" font-size="17" font-weight="900" fill="#FFFFFF">✗ ecrecover 失敗 → 拒絕</text>
+            </svg>
+
+            <div class="big-num" style="font-size:34px;color:var(--red);">100% 攔截</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ftr">
+        <span>執行指令：python3 demo/run_demo.py（真實 ECDSA SECP256K1 · 0.2s 完成）</span>
+        <span>05 / 09</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: DEMO 2 FSM FAILOVER ==================== -->
+    <section class="slide" data-time="02:55 – 03:25" data-note="接著看 Demo 2，SwarmCoordinator.sol 的有限狀態機與容錯實測。上方是四個狀態；下方是連續 8 輪的輪替時間軸。我們刻意在第 5 輪把當選 Leader Hospital-A 強制關機，超過 deadlineBlock 後由 Hospital-B 自動呼叫 triggerReelection() 進入 RE_ELECTING，於 Block #131 零人工干預接手完成提交。">
+      <div class="hdr">
+        <div>
+          <div class="kicker">Live Demo 02 · Fault-Tolerance FSM</div>
+          <h2 class="title">實測二：Round 5 Leader 當機自動重選</h2>
+        </div>
+        <span class="badge-time">02:55 – 03:25</span>
+      </div>
+
+      <div class="body" style="gap:24px;">
+        <!-- Oversized Clean FSM SVG -->
+        <div class="box white" style="padding:20px 26px;">
+          <svg viewBox="0 0 1080 230" width="100%">
+            <rect x="10" y="20" width="215" height="74" rx="12" fill="#F0FDFA" stroke="#0F766E" stroke-width="2.5"/>
+            <text x="117" y="54" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="17" font-weight="700" fill="#0F766E">ROUND_OPEN</text>
+            <text x="117" y="79" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">繳交本地 Hash</text>
+
+            <line x1="225" y1="57" x2="295" y2="57" stroke="#475569" stroke-width="3"/>
+            <polygon points="288,49 288,65 302,57" fill="#475569"/>
+
+            <rect x="304" y="20" width="235" height="74" rx="12" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="2.8"/>
+            <text x="421" y="54" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="17" font-weight="700" fill="#1E3A5F">AGGREGATING</text>
+            <text x="421" y="79" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">Leader 聚合權重</text>
+
+            <line x1="539" y1="57" x2="645" y2="57" stroke="#0F766E" stroke-width="3"/>
+            <polygon points="638,49 638,65 652,57" fill="#0F766E"/>
+            <text x="592" y="44" text-anchor="middle" font-size="14" font-weight="900" fill="#0F766E">準時提交</text>
+
+            <rect x="654" y="20" width="215" height="74" rx="12" fill="#0F766E"/>
+            <text x="761" y="54" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="17" font-weight="700" fill="#FFFFFF">COMMITTED</text>
+            <text x="761" y="79" text-anchor="middle" font-size="14" font-weight="700" fill="#CCFBF1">寫入新全域 Hash</text>
+
+            <line x1="869" y1="57" x2="942" y2="57" stroke="#0F766E" stroke-width="3"/>
+            <polygon points="935,49 935,65 949,57" fill="#0F766E"/>
+            <text x="1014" y="63" text-anchor="middle" font-size="19" font-weight="900" fill="#0F172A">下一輪</text>
+
+            <!-- Fault Path -->
+            <line x1="421" y1="94" x2="421" y2="146" stroke="#DC2626" stroke-width="3" stroke-dasharray="6 4"/>
+            <polygon points="413,139 429,139 421,153" fill="#DC2626"/>
+            <text x="615" y="130" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="14.5" font-weight="700" fill="#DC2626">block.number &gt; deadlineBlock → triggerReelection()</text>
+
+            <rect x="284" y="155" width="274" height="64" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.5"/>
+            <text x="421" y="185" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="17" font-weight="700" fill="#DC2626">RE_ELECTING</text>
+            <text x="421" y="207" text-anchor="middle" font-size="14" font-weight="700" fill="#991B1B">自動指派下一順位備援 Leader</text>
+
+            <path d="M 284 187 L 238 187 L 238 118 L 350 118 L 350 98" fill="none" stroke="#DC2626" stroke-width="2.5"/>
+            <polygon points="342,104 358,104 350,91" fill="#DC2626"/>
+          </svg>
+        </div>
+
+        <!-- 8-Round Horizontal Timeline Stepper -->
+        <div class="box" style="padding:22px 26px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <span style="font-size:17px;font-weight:900;">8 輪實測時間軸</span>
+            <span class="pill teal">Block #131 零人工干預恢復 ✓</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(8, 1fr);gap:10px;">
+            <div style="background:#FFF;border:1.5px solid #CBD5E1;border-radius:10px;padding:12px 8px;text-align:center;">
+              <div class="mono" style="font-size:12px;color:var(--mute);">R1</div>
+              <div style="font-size:18px;font-weight:900;margin-top:4px;">院 A</div>
+              <div style="font-size:12px;color:var(--teal);font-weight:700;margin-top:4px;">✓ #105</div>
+            </div>
+            <div style="background:#FFF;border:1.5px solid #CBD5E1;border-radius:10px;padding:12px 8px;text-align:center;">
+              <div class="mono" style="font-size:12px;color:var(--mute);">R2</div>
+              <div style="font-size:18px;font-weight:900;margin-top:4px;">院 B</div>
+              <div style="font-size:12px;color:var(--teal);font-weight:700;margin-top:4px;">✓ #110</div>
+            </div>
+            <div style="background:#FFF;border:1.5px solid #CBD5E1;border-radius:10px;padding:12px 8px;text-align:center;">
+              <div class="mono" style="font-size:12px;color:var(--mute);">R3</div>
+              <div style="font-size:18px;font-weight:900;margin-top:4px;">院 C</div>
+              <div style="font-size:12px;color:var(--teal);font-weight:700;margin-top:4px;">✓ #115</div>
+            </div>
+            <div style="background:#FFF;border:1.5px solid #CBD5E1;border-radius:10px;padding:12px 8px;text-align:center;">
+              <div class="mono" style="font-size:12px;color:var(--mute);">R4</div>
+              <div style="font-size:18px;font-weight:900;margin-top:4px;">院 D</div>
+              <div style="font-size:12px;color:var(--teal);font-weight:700;margin-top:4px;">✓ #120</div>
+            </div>
+            <div style="background:#FEF2F2;border:2.5px solid #DC2626;border-radius:10px;padding:12px 6px;text-align:center;transform:scale(1.06);box-shadow:0 6px 18px rgba(220,38,38,0.16);">
+              <div class="mono" style="font-size:12px;color:#DC2626;font-weight:700;">R5 故障</div>
+              <div style="font-size:17px;font-weight:900;margin-top:4px;color:#DC2626;">A✗→B✓</div>
+              <div style="font-size:12px;color:#0F766E;font-weight:900;margin-top:4px;">重選 #131</div>
+            </div>
+            <div style="background:#FFF;border:1.5px solid #CBD5E1;border-radius:10px;padding:12px 8px;text-align:center;">
+              <div class="mono" style="font-size:12px;color:var(--mute);">R6</div>
+              <div style="font-size:18px;font-weight:900;margin-top:4px;">院 B</div>
+              <div style="font-size:12px;color:var(--teal);font-weight:700;margin-top:4px;">✓ #136</div>
+            </div>
+            <div style="background:#FFF;border:1.5px solid #CBD5E1;border-radius:10px;padding:12px 8px;text-align:center;">
+              <div class="mono" style="font-size:12px;color:var(--mute);">R7</div>
+              <div style="font-size:18px;font-weight:900;margin-top:4px;">院 C</div>
+              <div style="font-size:12px;color:var(--teal);font-weight:700;margin-top:4px;">✓ #141</div>
+            </div>
+            <div style="background:#FFF;border:1.5px solid #CBD5E1;border-radius:10px;padding:12px 8px;text-align:center;">
+              <div class="mono" style="font-size:12px;color:var(--mute);">R8</div>
+              <div style="font-size:18px;font-weight:900;margin-top:4px;">院 D</div>
+              <div style="font-size:12px;color:var(--teal);font-weight:700;margin-top:4px;">✓ #146</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ftr">
+        <span>合約原始碼：demo/contracts/SwarmCoordinator.sol</span>
+        <span>06 / 09</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: Q3 POISONING CHART ==================== -->
+    <section class="slide" data-time="03:25 – 04:05" data-note="進入第三題：到底怎麼防梯度投毒？我們建置了 4 院強烈 non-IID 醫療分類（每院缺 1 種罕見病症），連跑 20 輪對照 5 種情境。看圖表最直接：單院本地 66%、誠實 Swarm Learning 升到 82%；遭 -12x 放大投毒時 FedAvg 直接崩盤到 6%，Trimmed Mean 成功救回 78%！但看黃色虛線——當遭駭的 Hospital-D 每 4 輪輪到一次 Merge Leader 時，直接繞過 Trimmed Mean，準確率鋸齒狀暴跌至 18.83%。">
+      <div class="hdr">
+        <div>
+          <div class="kicker">Question 03 · Gradient Poisoning Test</div>
+          <h2 class="title">梯度投毒實測：4 院 non-IID（20 輪）</h2>
+        </div>
+        <span class="badge-time">03:25 – 04:05</span>
+      </div>
+
+      <div class="body">
+        <div style="display:grid;grid-template-columns:1.55fr 0.85fr;gap:24px;flex:1;align-items:stretch;">
+          <!-- Giant Interactive SVG Chart -->
+          <div class="box white" style="padding:18px 20px;">
+            <svg id="poison-chart" viewBox="0 0 720 430" width="100%" height="100%"></svg>
+          </div>
+
+          <!-- Clean Interactive Legend + 2 Key Callouts -->
+          <div style="display:flex;flex-direction:column;gap:10px;justify-content:space-between;">
+            <div id="legend-list" style="display:flex;flex-direction:column;gap:9px;"></div>
+
+            <div class="box teal" style="padding:14px 18px;text-align:center;">
+              <div style="font-size:13px;font-weight:700;color:var(--teal);">明顯投毒 (-12x) 防禦成效</div>
+              <div class="mono" style="font-size:28px;font-weight:700;color:var(--teal);margin-top:2px;">6% → 78% (+72%)</div>
+            </div>
+            <div class="box amber" style="padding:14px 18px;text-align:center;">
+              <div style="font-size:13px;font-weight:700;color:#B45309;">每 4 輪 Leader 作惡暴跌</div>
+              <div class="mono" style="font-size:28px;font-weight:700;color:#B45309;margin-top:2px;">驟降至 18.83%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ftr">
+        <span>點擊右側圖例可聚焦高亮單一曲線 · 黃底縱線為惡意節點輪值 Leader 輪次（R4, R8, R12, R16, R20）</span>
+        <span>07 / 09</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: Q3 HONEST LIMITATIONS ==================== -->
+    <section class="slide" data-time="04:05 – 04:40" data-note="坦誠回應老師「做不出來直接明講也行」：這頁清楚列出現行輕量架構防不住的三條邊界——第一，區塊鏈只驗身分與雜湊、無法驗梯度語意真假；第二，輪值 Merge Leader 自身作惡（剛才實測驟降至 18.83%）；第三，4 院高度 non-IID 時盲目截尾易誤刪罕見病特徵，且貼合統計邊界的微幅投毒 ALIE 難以濾除。下方是務實的補強路線：事後各院以本地驗證集抽檢＋合約多數投票回滾，長期則靠 ZKML 或 TEE。">
+      <div class="hdr">
+        <div>
+          <div class="kicker">Question 03 · Honest Boundaries</div>
+          <h2 class="title">坦誠界定：現行架構「做不到」的三大極限</h2>
+        </div>
+        <span class="badge-time">04:05 – 04:40</span>
+      </div>
+
+      <div class="body">
+        <div class="row-3" style="flex:1;">
+          <!-- Limit 1 -->
+          <div class="box red" style="justify-content:space-between;text-align:center;">
+            <span class="pill red" style="margin:0 auto;">極限 01</span>
+            <div style="font-size:28px;font-weight:900;margin-top:10px;">區塊鏈 ≠ 驗梯度真假</div>
+            <div style="display:flex;flex-direction:column;gap:10px;margin:18px 0;">
+              <div style="background:#FFF;border-radius:8px;padding:10px;font-size:17px;font-weight:700;color:var(--teal);">白名單簽章 ✓</div>
+              <div style="background:#FFF;border-radius:8px;padding:10px;font-size:17px;font-weight:700;color:var(--teal);">檔案雜湊完整 ✓</div>
+              <div style="background:#DC2626;border-radius:8px;padding:10px;font-size:17px;font-weight:900;color:#FFF;">梯度語意真假 ✗</div>
+            </div>
+            <div class="sub-tag" style="color:#991B1B;font-weight:700;">遭駭醫院仍發得出合法交易</div>
+          </div>
+
+          <!-- Limit 2 -->
+          <div class="box amber" style="justify-content:space-between;text-align:center;">
+            <span class="pill amber" style="margin:0 auto;">極限 02</span>
+            <div style="font-size:28px;font-weight:900;margin-top:10px;">輪值 Leader 自身作惡</div>
+            <div style="margin:20px 0;">
+              <div class="big-num" style="font-size:54px;color:#B45309;">18.83%</div>
+              <div style="font-size:17px;font-weight:700;color:#92400E;margin-top:8px;">繞過 Trimmed Mean 直接覆寫</div>
+            </div>
+            <div class="sub-tag" style="color:#92400E;font-weight:700;">合約無法鏈上驗證聚合過程</div>
+          </div>
+
+          <!-- Limit 3 -->
+          <div class="box" style="justify-content:space-between;text-align:center;border-color:#CBD5E1;">
+            <span class="pill blue" style="margin:0 auto;">極限 03</span>
+            <div style="font-size:28px;font-weight:900;margin-top:10px;">小規模 non-IID ＋ 微擾</div>
+            <div style="display:flex;flex-direction:column;gap:12px;margin:18px 0;">
+              <div style="background:#FFF;border:1.5px solid #CBD5E1;border-radius:10px;padding:14px;">
+                <div style="font-size:18px;font-weight:900;color:var(--ink);">截尾誤刪罕見病</div>
+                <div style="font-size:13.5px;color:var(--mute);margin-top:2px;">N=4 高度異質兩難</div>
+              </div>
+              <div style="background:#FFF;border:1.5px solid #CBD5E1;border-radius:10px;padding:14px;">
+                <div style="font-size:18px;font-weight:900;color:var(--ink);">隱蔽微擾（ALIE）</div>
+                <div class="mono" style="font-size:13.5px;color:var(--mute);margin-top:2px;">藏於 μ ± zσ 區間內</div>
+              </div>
+            </div>
+            <div class="sub-tag" style="font-weight:700;">單靠數值截尾難以根除</div>
+          </div>
+        </div>
+
+        <!-- Compact Visual Future Mitigation Flow -->
+        <div class="box dark" style="padding:18px 28px;flex-direction:row;align-items:center;justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:16px;">
+            <span class="pill dark">務實補強</span>
+            <span style="font-size:19px;font-weight:900;color:#F8FAFC;">本地驗證集抽檢</span>
+            <span style="color:#5EEAD4;font-size:20px;font-weight:900;">→</span>
+            <span style="font-size:19px;font-weight:900;color:#5EEAD4;">多數投票回滾 (Rollback) ＋ 踢除白名單</span>
+          </div>
+          <div class="mono" style="font-size:14px;color:#94A3B8;">長期前沿：ZKML / TEE</div>
+        </div>
+      </div>
+
+      <div class="ftr">
+        <span>去商業綁定之許可制 Swarm Learning</span>
+        <span>08 / 09</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: SUMMARY & Q&A ==================== -->
+    <section class="slide dark" data-time="04:40 – 05:00" data-note="最後總結今天釐清的三件事：第一，用開源 Besu 零 Gas 與雙層白名單移除 HPE 商業綁定；第二，QBFT 由全體醫院 Validator 雙層獨立互驗簽章，搭配狀態機達成 Leader 當機零人工恢復；第三，以實測驗證 Trimmed Mean 擋下明顯投毒，並誠實劃清合約與輕量聚合的抗投毒極限。謝謝老師與同學，歡迎提問！">
+      <div class="mono" style="font-size:14px;color:#5EEAD4;letter-spacing:0.1em;margin-bottom:16px;">
+        SUMMARY · 3 TAKEAWAYS
+      </div>
+
+      <div class="row-3" style="margin-bottom:46px;">
+        <div style="background:rgba(255,255,255,0.06);border-top:4px solid #14B8A6;border-radius:12px;padding:24px;">
+          <div class="mono" style="font-size:13px;color:#5EEAD4;">01 · HYPERLEDGER BESU</div>
+          <div style="font-size:26px;font-weight:900;margin-top:10px;">$0 Gas · 雙層白名單</div>
+          <div style="font-size:15px;color:#94A3B8;margin-top:8px;">開源移除 HPE License Server</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.06);border-top:4px solid #38BDF8;border-radius:12px;padding:24px;">
+          <div class="mono" style="font-size:13px;color:#7DD3FC;">02 · QBFT &amp; FSM</div>
+          <div style="font-size:26px;font-weight:900;margin-top:10px;">4/4 互驗 · 0 人工重選</div>
+          <div style="font-size:15px;color:#94A3B8;margin-top:8px;">無單一驗簽中心 · 竄改全攔截</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.06);border-top:4px solid #FBBF24;border-radius:12px;padding:24px;">
+          <div class="mono" style="font-size:13px;color:#FCD34D;">03 · POISONING BOUNDARY</div>
+          <div style="font-size:26px;font-weight:900;margin-top:10px;">6% → 78% / 18.8%</div>
+          <div style="font-size:15px;color:#94A3B8;margin-top:8px;">防明顯投毒 · 坦誠 Leader 極限</div>
+        </div>
+      </div>
+
+      <div style="font-size:52px;font-weight:900;letter-spacing:-0.02em;">Thank You · Q&amp;A</div>
+      <div class="mono" style="font-size:14.5px;color:#64748B;margin-top:12px;">
+        Live Demo：python3 demo/run_demo.py ｜ 書面報告：report/report.md
+      </div>
+
+      <div class="ftr">
+        <span>去商業綁定之許可制 Swarm Learning</span>
+        <span>09 / 09</span>
+      </div>
+    </section>
+
+    <div id="progress-bar"></div>
+  </div>
+</div>
+
+<!-- Speaker Notes Drawer -->
+<div id="notes-drawer">
+  <div id="notes-header">
+    <span>口頭講稿提示（按 S 隱藏）</span>
+    <span id="notes-time"></span>
+  </div>
+  <div id="notes-text"></div>
+</div>
+
+<!-- Minimal Controls -->
+<div id="controls">
+  <button id="btn-prev">←</button>
+  <span id="page-indicator">1 / 9</span>
+  <button id="btn-next">→</button>
+  <button id="btn-notes">講稿 (S)</button>
+  <button id="btn-fs">全螢幕 (F)</button>
+</div>
+
+<script>
+  // 16:9 Stage Scaling
+  const deck = document.getElementById('deck');
+  function scaleDeck() {
+    const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    deck.style.transform = `scale(${s})`;
+  }
+  window.addEventListener('resize', scaleDeck);
+  scaleDeck();
+
+  // Slide Navigation
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const bar = document.getElementById('progress-bar');
+  const indicator = document.getElementById('page-indicator');
+  const drawer = document.getElementById('notes-drawer');
+  const nText = document.getElementById('notes-text');
+  const nTime = document.getElementById('notes-time');
+  const btnNotes = document.getElementById('btn-notes');
+  let cur = 0;
+
+  function show(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((el, idx) => el.classList.toggle('active', idx === cur));
+    bar.style.width = `${((cur + 1) / slides.length) * 100}%`;
+    indicator.textContent = `${cur + 1} / ${slides.length}`;
+    nText.textContent = slides[cur].dataset.note || '';
+    nTime.textContent = slides[cur].dataset.time || '';
+  }
+
+  document.getElementById('btn-prev').onclick = () => show(cur - 1);
+  document.getElementById('btn-next').onclick = () => show(cur + 1);
+  function toggleNotes() {
+    drawer.classList.toggle('open');
+    btnNotes.classList.toggle('active', drawer.classList.contains('open'));
+  }
+  btnNotes.onclick = toggleNotes;
+  function toggleFS() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+    else document.exitFullscreen().catch(() => {});
+  }
+  document.getElementById('btn-fs').onclick = toggleFS;
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(cur + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(cur - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 's' || e.key === 'S' || e.key === 'n' || e.key === 'N') toggleNotes();
+    else if (e.key === 'f' || e.key === 'F') toggleFS();
+  });
+
+  // Slide 3 Code Tabs
+  document.querySelectorAll('.code-tab').forEach(btn => {
+    btn.onclick = () => {
+      const box = btn.closest('.code-box');
+      box.querySelectorAll('.code-tab').forEach(b => b.classList.remove('active'));
+      box.querySelectorAll('.code-body').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      box.querySelector('#' + btn.dataset.target).classList.add('active');
+    };
+  });
+
+  // Slide 7 Interactive Chart (direct end labels on SVG!)
+  const SERIES = [
+    { key: 'honest_fedavg', label: '誠實 FedAvg', color: '#0F766E', dash: '', val: '82.0%', yOff: -6,
+      curve: [76.83,80.83,81.83,82.67,82.83,83.0,82.67,82.67,82.67,82.67,82.83,82.67,82.83,82.5,82.5,82.33,82.17,82.0,82.0,82.0] },
+    { key: 'blatant_trimmed', label: '投毒 + Trimmed Mean', color: '#2563EB', dash: '', val: '78.0%', yOff: 12,
+      curve: [68.5,74.33,75.67,76.0,76.5,76.83,77.17,77.17,77.33,77.33,78.17,77.67,77.33,77.0,77.0,77.5,77.5,77.33,77.67,78.0] },
+    { key: 'single_hospital', label: '單院本地訓練', color: '#64748B', dash: '6 4', val: '66.0%', yOff: 4,
+      curve: [65.67,67.5,68.17,68.5,68.33,68.0,67.83,67.5,67.33,67.0,67.17,66.83,66.83,67.0,67.0,66.67,66.67,66.67,66.17,66.0] },
+    { key: 'malicious_leader', label: '輪值 Leader 作惡', color: '#D97706', dash: '7 4', val: '18.8%', yOff: 4,
+      curve: [68.5,74.33,75.67,21.5,30.0,37.33,43.0,21.0,25.17,29.0,31.83,19.83,21.5,25.17,27.5,18.67,20.17,22.33,24.67,18.83] },
+    { key: 'blatant_fedavg', label: '投毒 + 標準 FedAvg', color: '#DC2626', dash: '', val: '6.0%', yOff: 4,
+      curve: [8.17,7.17,6.5,6.33,6.67,6.33,6.33,6.5,6.67,6.5,6.5,6.5,6.5,6.5,6.5,6.33,6.17,6.0,6.17,6.0] }
+  ];
+
+  let picked = null;
+  const svg = document.getElementById('poison-chart');
+  const leg = document.getElementById('legend-list');
+
+  function drawChart() {
+    const W = 720, H = 430, pL = 52, pR = 68, pT = 22, pB = 38;
+    const pw = W - pL - pR, ph = H - pT - pB;
+    const xy = (i, v) => [pL + (i / 19) * pw, pT + (1 - v / 100) * ph];
+
+    let s = '';
+    [3, 7, 11, 15, 19].forEach(idx => {
+      const [x] = xy(idx, 0);
+      s += `<line x1="${x.toFixed(1)}" y1="${pT}" x2="${x.toFixed(1)}" y2="${H - pB}" stroke="#FEF3C7" stroke-width="14"/>`;
+    });
+
+    [0, 20, 40, 60, 80, 100].forEach(pct => {
+      const [, y] = xy(0, pct);
+      s += `<line x1="${pL}" y1="${y.toFixed(1)}" x2="${W - pR}" y2="${y.toFixed(1)}" stroke="#E2E8F0" stroke-width="1.2"/>`;
+      s += `<text x="${pL - 10}" y="${(y + 5).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="13" fill="#64748B">${pct}%</text>`;
+    });
+
+    [1, 4, 8, 12, 16, 20].forEach(r => {
+      const [x] = xy(r - 1, 0);
+      s += `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" font-weight="600" fill="#475569">R${r}</text>`;
+    });
+
+    SERIES.forEach(item => {
+      const dim = picked && picked !== item.key;
+      const op = dim ? 0.14 : 1;
+      const sw = picked === item.key ? 4.4 : 3.2;
+      const pts = item.curve.map((v, i) => xy(i, v).map(n => n.toFixed(1)).join(',')).join(' ');
+      const dash = item.dash ? ` stroke-dasharray="${item.dash}"` : '';
+      s += `<polyline fill="none" stroke="${item.color}" stroke-width="${sw}" opacity="${op}"${dash} points="${pts}"/>`;
+      const [lx, ly] = xy(19, item.curve[19]);
+      s += `<circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="5" fill="${item.color}" opacity="${op}"/>`;
+      s += `<text x="${(lx + 10).toFixed(1)}" y="${(ly + item.yOff).toFixed(1)}" font-family="IBM Plex Mono,monospace" font-size="14" font-weight="700" fill="${item.color}" opacity="${op}">${item.val}</text>`;
+    });
+
+    svg.innerHTML = s;
+  }
+
+  function drawLegend() {
+    leg.innerHTML = '';
+    SERIES.forEach(item => {
+      const b = document.createElement('button');
+      b.className = 'leg-btn' + (picked === item.key ? ' selected' : '');
+      b.innerHTML = `<span class="leg-l"><span class="swatch" style="background:${item.color};"></span>${item.label}</span><span class="leg-v" style="color:${item.color};">${item.val}</span>`;
+      b.onclick = () => { picked = picked === item.key ? null : item.key; drawChart(); drawLegend(); };
+      leg.appendChild(b);
+    });
+  }
+
+  drawChart();
+  drawLegend();
+  show(0);
+</script>
+</body>
+</html>
